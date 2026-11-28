@@ -1,17 +1,17 @@
-# Graph Report - workspace  (2026-10-23)
+# Graph Report - Tusky-App  (2026-11-28)
 
 ## Corpus Check
-- 500 files · ~442,239 words
+- 521 files · ~462,006 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 28 file(s) not represented in the graph (top: (none) 10, .scss 7, .css 5)
 
 ## Summary
-- 3683 nodes · 8952 edges · 270 communities (202 shown, 68 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 904 edges (avg confidence: 0.95)
+- 3867 nodes · 9429 edges · 267 communities (202 shown, 65 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 897 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `56d9dc2b`
+- Built from commit: `9e0a0597`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - account.tsx
 - server.cjs
 - dataUtilities.ts
-- theme.ts
+- mcp-finance.ts
 - budgets.tsx
 - presets.ts
 - File structure
@@ -27,24 +27,24 @@
 - lib/categories.ts
 - dependencies
 - expo
-- notification-settings.tsx
+- notifications.ts
 - revenuecat.ts
-- syncItem
+- CategoryPicker
 - recovery-session.ts
 - legacy/package.json
 - public.transactions
 - rules.ts
 - mobile/package.json
-- recurring.tsx
+- RecurringScreen
 - queries.ts
 - ref_jsr_std
 - lib/two-factor.ts
 - legacy/src/App.tsx
-- rls-check.mjs
+- emu.mjs
 - lib.ts
 - custom-ai.ts
 - lib/review.ts
-- category-sheet.tsx
+- AppText
 - settle.ts
 - route
 - auth.users
@@ -53,29 +53,29 @@
 - dialog.tsx
 - plaid-webhook/index.ts
 - jev.ts
-- public.accounts
+- 20260926130000_phase9b_herds.sql
 - App1.tsx
 - Endpoint/index.tsx
 - aiAllowed
 - push-events.ts
 - compilerOptions
 - 20261006120000_phase12c_crowd_labels.sql
-- public.budgets
+- merge.test.ts
 - transaction/[id].tsx
 - transaction-filters.ts
-- public.category_overrides
+- public.categories
 - sync.test.ts
 - plaid.ts
 - compilerOptions
 - compilerOptions
-- connections.ts
+- syncItem
 - paywall.ts
-- enforce.ts
-- _shared/two-factor.ts
+- plaid-exchange-token/index.ts
+- alert-sheet.tsx
 - goals.py
 - public.transaction_questions
 - devDependencies
-- public.leave_herd
+- 20261128172728_advisor_fk_indexes.sql
 - plaid-log.ts
 - Test-Driven Development (TDD)
 - 20261015150000_phase16e2_two_factor_sessions.sql
@@ -91,7 +91,7 @@
 - Items.tsx
 - scripts
 - link-log.ts
-- 20260928120000_phase9d_who_paid.sql
+- public.accounts
 - plan-banner.test.ts
 - stop-server.sh
 - dependencies
@@ -101,9 +101,9 @@
 - Condition-Based Waiting
 - scripts
 - scripts
-- ai.ts
+- sync.ts
 - notify.ts
-- reports.tsx
+- reports.ts
 - (auth)/_layout.tsx
 - start-server.sh
 - handle_plaid_error
@@ -112,16 +112,19 @@
 - backups/package.json
 - find-polluter.sh
 - start.sh script
+- public.balance_snapshots
+- _shared/transaction-alerts.ts
+- recurring.tsx
 - Visual Companion Guide
 - Creation Log: Systematic Debugging Skill
 - Session diagnosis: <session-id>
-- Phase 8: transaction review
+- supabase.ts
 - Phase 7 — Categories: groups, custom categories, rules, merchant renaming (design)
 - push-send.ts
 - Code Review Reception
 - Testing CLAUDE.md Skills Documentation
 - Testing Skills With Subagents
-- AppText
+- onboarding.tsx
 - purchases.ts
 - Finishing a Development Branch
 - Root Cause Tracing
@@ -129,8 +132,8 @@
 - Using Git Worktrees
 - Persuasion Principles for Skill Design
 - Writing Skills
-- Task 4: The preset sheet
-- PlanScreen
+- rollupByGroup
+- Task 5: The paywall
 - subagent-driven-development/SKILL.md
 - Findings
 - Monetization — direction, not a commitment
@@ -139,7 +142,7 @@
 - Dispatching Parallel Agents
 - sentry.ts
 - writing-skills/SKILL.md
-- 14d-1 — Android launch readiness
+- ownPaidPlan
 - useCategories
 - Brainstorming
 - Defense-in-Depth Validation
@@ -147,7 +150,7 @@
 - [Analysis Title]
 - Returns: "OK" or lists conflicts
 - Phase 2 — Transaction sync and categorized feed
-- Amount
+- public.transaction_alerts
 - Stripe subscriptions: design (ready to build, not scheduled)
 - calendar.test.ts
 - ref_react
@@ -156,9 +159,9 @@
 - Skill structure
 - carryForward
 - Phase 2.5 (second half) — Plaid webhooks
-- bank/[id].tsx
-- open-balance.ts
-- paywall.tsx
+- secure-storage.test.ts
+- notify.test.ts
+- rls-check.mjs
 - Tusky — agent notes
 - Skill authoring best practices
 - Skill Discovery Optimization (SDO)
@@ -166,7 +169,7 @@
 - legacy/src/App.tsx
 - fablize
 - Gemini CLI Tool Mapping
-- Handoff — state at end of 2026-09-22, and what to do next
+- open-link.test.ts
 - Welcome to your Expo app 👋
 - Diagnosing Superpowers
 - Superpowers session diagnosis bundle
@@ -177,9 +180,9 @@
 - Hermes Agent Tool Mapping
 - using-superpowers/SKILL.md
 - REFACTOR Phase: Close Loopholes (Stay Green)
-- Phase 12c handoff — crowd labels
-- Phase 3 — Budgets and cash-flow reports (design)
-- use-crowd-prompt.ts
+- build-auth-emails.mjs
+- 20261008120000_phase14a_plans.sql
+- Handoff — Phase 4 done (2026-09-22)
 - public.transaction_questions
 - Coordination
 - Requesting Code Review
@@ -200,7 +203,7 @@
 - Anti-Patterns
 - Testing All Skill Types
 - RED-GREEN-REFACTOR for Skills
-- Handoff — Phase 3 done (2026-09-22), and what to do next
+- public.mcp_connector_tokens
 - Handoff — Phase 7b done: custom categories and built-in overrides (2026-09-25)
 - Handoff: Phase 9c done, herd membership (2026-09-27)
 - GitHub issues
@@ -226,55 +229,51 @@
 - test-academic.md
 - preset-budgets.md
 - README.md
-- sync.ts
-- triage.ts
+- 14d-1 — Android launch readiness
+- planBanner
 - first-run.ts
 - reportWebVitals.ts
-- public.plaid_events
-- af_transactions_answer_questions
+- ios-usage.test.ts
+- planCategoryDelete
 - @testing-library/jest-dom
-- Phase 12d — Jev decisions across Tusky
-- recurring.test.ts
-- File structure
+- Handoff — Phase 7c done: merchant rules and renaming (2026-09-25)
+- Phase 12b: the AI fallback — Implementation Plan
 - Phase 14c handoff — purchases
 - Phase 12: the categorization engine
 - Handoff — Phase 5 done (2026-09-23)
-- detectCandidates
-- Review Focus
-- Tasks
 
 ## God Nodes (most connected - your core abstractions)
-1. `AppText()` - 164 edges
-2. `useTheme()` - 139 edges
-3. `Button()` - 84 edges
-4. `react-native` - 77 edges
+1. `AppText()` - 169 edges
+2. `useTheme()` - 143 edges
+3. `Button()` - 86 edges
+4. `react-native` - 80 edges
 5. `syncItem()` - 74 edges
 6. `Conventions` - 72 edges
-7. `Spacing` - 65 edges
+7. `Spacing` - 67 edges
 8. `Amount()` - 53 edges
 9. `Card()` - 53 edges
-10. `useCategories()` - 42 edges
+10. `useSession()` - 47 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Things to know` --references--> `save()`  [INFERRED]
   docs/superpowers/plans/2026-09-25-phase-7b-handoff.md → .cursor/skills/fablize/goals.py
 - `What shipped` --references--> `NameSheet()`  [INFERRED]
   docs/superpowers/plans/2026-09-27-phase-9c-handoff.md → apps/mobile/src/components/name-sheet.tsx
+- ``app/bank/[id].tsx` (new)` --references--> `Amount()`  [INFERRED]
+  docs/superpowers/specs/2026-09-23-phase-6-connections-control-design.md → apps/mobile/src/components/ui/amount.tsx
 - `Repo conventions` --references--> `Amount()`  [INFERRED]
   README.md → apps/mobile/src/components/ui/amount.tsx
 - `Global Constraints` --references--> `AppText()`  [INFERRED]
   docs/superpowers/plans/2026-09-26-phase-13-preset-budgets.md → apps/mobile/src/components/ui/app-text.tsx
-- `Global Constraints` --references--> `AppText()`  [INFERRED]
-  docs/superpowers/plans/2026-09-28-phase-14c-purchases.md → apps/mobile/src/components/ui/app-text.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (270 total, 68 thin omitted)
+## Communities (267 total, 65 thin omitted)
 
 ### Community 0 - "account.tsx"
-Cohesion: 0.13
-Nodes (29): AcceptTermsScreen(), AccountScreen(), Row(), NotificationsScreen(), VerifyScreen(), CodeSheet(), Props, DELETE_WORD (+21 more)
+Cohesion: 0.17
+Nodes (22): AcceptTermsScreen(), AccountScreen(), Row(), AiSwitch(), CrowdSwitch(), failed(), SwitchRow(), TwoFactorSwitch() (+14 more)
 
 ### Community 1 - "server.cjs"
 Cohesion: 0.05
@@ -284,29 +283,29 @@ Nodes (58): bootstrapPage(), brandMarkup(), broadcast(), browserLauncherForPlatf
 Cohesion: 0.05
 Nodes (61): AssetResponseData, assetsCategories, AssetsDataItem, authCategories, AuthDataItem, balanceCategories, BalanceDataItem, checkReportBaseReportCategories (+53 more)
 
-### Community 3 - "theme.ts"
-Cohesion: 0.14
-Nodes (25): greeting(), HomeScreen(), Props, Props, Sparkline(), Props, PlanBanner(), Props (+17 more)
+### Community 3 - "mcp-finance.ts"
+Cohesion: 0.08
+Nodes (48): supabaseStore(), AccountRow, accountVisibleToViewer(), asBool(), asLimit(), asObject(), asString(), bearerToken() (+40 more)
 
 ### Community 5 - "budgets.tsx"
-Cohesion: 0.21
-Nodes (23): BudgetsScreen(), GroupBreakdown(), sectionLabel, BudgetRow(), MonthStepper(), budgetsReplacedBy(), buildTree(), rollupByGroup() (+15 more)
+Cohesion: 0.15
+Nodes (30): BudgetsScreen(), GroupBreakdown(), sectionLabel, MonthStepper(), PresetSheet(), addMonths(), currentMonthStart(), monthLabel() (+22 more)
 
 ### Community 6 - "presets.ts"
 Cohesion: 0.11
-Nodes (29): PresetSheet(), addMonths(), currentMonthStart(), monthLabel(), monthsEndingAt(), monthStart(), activeMonths(), buildPresets() (+21 more)
+Nodes (25): groupIdOf(), activeMonths(), buildPresets(), capped(), estimateIncome(), finish(), HISTORY_MONTHS, isLoan() (+17 more)
 
 ### Community 7 - "File structure"
-Cohesion: 0.16
-Nodes (26): Task 5: Deploy, demo, and docs, Decisions this plan makes where the spec is silent, File structure, Global Constraints, Phase 12c: crowd labels — Implementation Plan, Review Focus, Self-review, Task 0: Branch (+18 more)
+Cohesion: 0.08
+Nodes (42): useCrowdPrompt(), afterFix(), CROWD_PROMPT_AFTER, parsePromptState(), PromptState, useCrowdConsent(), useSetCrowdConsent(), Task 5: Deploy, demo, and docs (+34 more)
 
 ### Community 8 - "_shared/recurring.ts"
-Cohesion: 0.14
-Nodes (21): anchorDay(), Cadence, cadenceFor(), CADENCES, circularDayDistance(), classifyGroup(), dayNumber(), daysInMonth() (+13 more)
+Cohesion: 0.08
+Nodes (49): What shipped, Review Focus, Task 1: Pure detector (`detectStreams`, `staleStreamIds`), Task 2: `recurring_streams` table, Task 3: Run detection at the end of every sync, Task 7: Live verification and docs, Task 5: Recurring tiebreak, JevAsk (+41 more)
 
 ### Community 9 - "lib/categories.ts"
-Cohesion: 0.08
-Nodes (30): bySortOrder(), CategoryNode, changedFields(), CUSTOM_ICONS, deleteCategoryMessage(), KIND_ORDER, pickerSections(), sectionsByKind() (+22 more)
+Cohesion: 0.11
+Nodes (35): CategoriesScreen(), sheetKey(), CategorySheet(), bySortOrder(), CategoryNode, changedFields(), CUSTOM_ICONS, deleteCategoryMessage() (+27 more)
 
 ### Community 10 - "dependencies"
 Cohesion: 0.05
@@ -314,23 +313,23 @@ Nodes (43): dependencies, expo, expo-build-properties, expo-calendar, expo-const
 
 ### Community 11 - "expo"
 Cohesion: 0.05
-Nodes (40): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, blockedPermissions, googleServicesFile, package (+32 more)
+Nodes (41): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, blockedPermissions, googleServicesFile, intentFilters (+33 more)
 
-### Community 12 - "notification-settings.tsx"
-Cohesion: 0.17
-Nodes (21): BoolKey, NotificationSettings(), TOGGLES, displayedPrefs(), markPrompted(), NotificationPrefsRow, useNotificationPrefs(), useNotificationPrompt() (+13 more)
+### Community 12 - "notifications.ts"
+Cohesion: 0.14
+Nodes (21): markPrompted(), NotificationPrefsRow, useNotificationPrefs(), useNotificationPrompt(), ALLOWED, BOOT_BACKGROUND, canOpenNotificationRoute(), DEFAULT_NOTIFICATION_PREFS (+13 more)
 
 ### Community 13 - "revenuecat.ts"
 Cohesion: 0.10
-Nodes (29): Global Constraints, Phase 14c — Purchases Implementation Plan, Review Focus, Task 1: `plan-refresh` gets a cooldown, endOf(), eventUserIds(), PAID, PaidPlan (+21 more)
+Nodes (31): Global Constraints, Phase 14c — Purchases Implementation Plan, Review Focus, Task 2: `revenuecat-webhook` and `plan-refresh`, Task 1: `plan-refresh` gets a cooldown, adminSubStore(), endOf(), eventUserIds() (+23 more)
 
-### Community 14 - "syncItem"
-Cohesion: 0.06
-Nodes (48): useNetWorthHistory(), Handoff — Phase 4 done (2026-09-22), Known, accepted, Not yet verified — pick this up first, Open items carried forward, START HERE NEXT SESSION, Two pre-existing bugs fixed as a side effect, Verify before trusting anything here (+40 more)
+### Community 14 - "CategoryPicker"
+Cohesion: 0.10
+Nodes (27): CategoryPicker(), budgetsReplacedBy(), buildTree(), Handoff — Phase 7a done: category groups (2026-09-24), Things to know, Verified live (Pixel_7 emulator, test user), What 7b needs (custom categories and built-in overrides), What shipped (+19 more)
 
 ### Community 15 - "recovery-session.ts"
-Cohesion: 0.16
-Nodes (23): AuthError, paramsOf(), parseRecoveryUrl(), PASSWORD_RESET_REDIRECT, passwordUpdateMessage(), rateLimited(), recoveryExchangeMessage(), RecoveryLink (+15 more)
+Cohesion: 0.14
+Nodes (26): redirectSystemPath(), AuthError, isStudioResetUrl(), nativeIntentPath(), paramsOf(), parseRecoveryUrl(), PASSWORD_RESET_REDIRECT, passwordUpdateMessage() (+18 more)
 
 ### Community 16 - "legacy/package.json"
 Cohesion: 0.09
@@ -338,67 +337,67 @@ Nodes (22): eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-r
 
 ### Community 17 - "public.transactions"
 Cohesion: 0.08
-Nodes (27): public.categories, public.plaid_category_map, public.transactions, transactions_account_id_idx, transactions_feed_idx, transactions_item_id_idx, transactions_updated_at, categories_enforce_tree (+19 more)
+Nodes (22): public.transactions, transactions_account_id_idx, transactions_feed_idx, transactions_item_id_idx, transactions_updated_at, transactions_unreviewed_idx, public.monthly_person_totals, ac_transactions_split (+14 more)
 
 ### Community 18 - "rules.ts"
-Cohesion: 0.09
-Nodes (40): Conventions, Handoff — Phase 7c done: merchant rules and renaming (2026-09-25), Things to know, Verified live, What shipped, Review Focus, File structure, Global Constraints (+32 more)
+Cohesion: 0.08
+Nodes (44): Conventions, Global Constraints, Phase 7c — Merchant Rules and Renaming Implementation Plan, Review Focus, Tasks, File structure, Global Constraints, Phase 12a: learning from your own fixes — Implementation Plan (+36 more)
 
 ### Community 19 - "mobile/package.json"
-Cohesion: 0.05
-Nodes (36): engines, node, eslint, react, react-dom, @types/react, typescript, main (+28 more)
+Cohesion: 0.06
+Nodes (32): engines, node, eslint, react, react-dom, @types/react, typescript, main (+24 more)
 
-### Community 20 - "recurring.tsx"
-Cohesion: 0.19
-Nodes (24): RecurringScreen(), Props, RecurringRow(), Props, UpcomingCard(), streamName(), RecurringStream, useMerchantRules() (+16 more)
+### Community 20 - "RecurringScreen"
+Cohesion: 0.22
+Nodes (16): RecurringScreen(), useRecurringStreams(), useSetStreamDismissed(), addDays(), CADENCE_DAYS, isActive(), isoLocal(), MONTHLY_FACTOR (+8 more)
 
 ### Community 21 - "queries.ts"
-Cohesion: 0.07
-Nodes (53): HerdScreen(), formatDate(), RecordPaymentSheet(), SettleScreen(), asText(), Props, SplitSheet(), withShare() (+45 more)
+Cohesion: 0.05
+Nodes (72): HerdScreen(), JoinInviteScreen(), formatDate(), SettleScreen(), greeting(), HomeScreen(), AccountRow(), Props (+64 more)
 
 ### Community 22 - "ref_jsr_std"
-Cohesion: 0.22
-Nodes (6): CategoryRow, planCategoryDelete(), readCategoryId(), linkTokenClientConfig(), PLAID_ANDROID_PACKAGE, PLAID_IOS_REDIRECT_URI
+Cohesion: 0.21
+Nodes (7): AccountOps, deleteAccount(), DeleteResult, DisconnectResult, linkTokenClientConfig(), PLAID_ANDROID_PACKAGE, PLAID_IOS_REDIRECT_URI
 
 ### Community 23 - "lib/two-factor.ts"
-Cohesion: 0.16
-Nodes (18): CODE_LENGTH, codeComplete(), codeFailureMessage(), codeFull(), Listener, listeners, MIN_CODE_LENGTH, notifyTwoFactorRequired() (+10 more)
+Cohesion: 0.15
+Nodes (21): readFunctionError(), confirmLoginCode(), sendLoginCode(), CODE_LENGTH, codeComplete(), codeFailureMessage(), codeFull(), Listener (+13 more)
 
 ### Community 24 - "legacy/src/App.tsx"
 Cohesion: 0.18
 Nodes (11): AppRoutes(), accounts, fmt(), PageOne(), transactions, banks, PageThree(), categories (+3 more)
 
-### Community 25 - "rls-check.mjs"
-Cohesion: 0.06
-Nodes (29): app, root, sourceFiles(), LINK_FAILED_TITLE, linkFailedMessage(), LinkHow, LinkOpener, openResolvedLink() (+21 more)
+### Community 25 - "emu.mjs"
+Cohesion: 0.15
+Nodes (10): linked, WIDTHS, adb(), arg, [cmd, ...rest], keys, nodes(), count (+2 more)
 
 ### Community 26 - "lib.ts"
-Cohesion: 0.15
-Nodes (28): Task 3: The sync Edge Function, What shipped, Task 2: The `plan-enforcer` function and its daily cron, Task 2: `revenuecat-webhook` and `plan-refresh`, Task 2: `delete-account` on the server, Atomicity, Concurrency, Failure modes (+20 more)
+Cohesion: 0.10
+Nodes (37): Task 3: The sync Edge Function, What shipped, Task 2: `delete-account` on the server, Atomicity, Concurrency, Failure modes, Per-item flow, Sync engine (+29 more)
 
 ### Community 27 - "custom-ai.ts"
-Cohesion: 0.19
-Nodes (16): JEV_CONFIDENCE, applyCustom(), askCustom(), CatRow, CUSTOM_MAX_PER_SYNC, customCacheKey(), CustomPlan, customQuestion() (+8 more)
+Cohesion: 0.10
+Nodes (25): askCustom(), CatRow, CUSTOM_MAX_PER_SYNC, customCacheKey(), CustomPlan, customQuestion(), CustomRow, customStateFor() (+17 more)
 
 ### Community 28 - "lib/review.ts"
-Cohesion: 0.13
-Nodes (21): GUESS_HINTS, guessHint(), SET_BY, setBy(), SOURCE_LINE, sourceLine(), useReviewQueue(), askedLine() (+13 more)
+Cohesion: 0.08
+Nodes (33): GUESS_HINTS, guessHint(), SET_BY, setBy(), SOURCE_LINE, sourceLine(), reviewQueueUserId(), useMarkReviewed() (+25 more)
 
-### Community 29 - "category-sheet.tsx"
-Cohesion: 0.17
-Nodes (21): KIND_LABEL, Props, Props, MerchantPicker(), Option, Props, Sheet(), SheetProps (+13 more)
+### Community 29 - "AppText"
+Cohesion: 0.11
+Nodes (45): ForgotPasswordScreen(), SignInScreen(), SignUpScreen(), JoinScreen(), ResetPasswordScreen(), RecordPaymentSheet(), VerifyScreen(), BudgetSheet() (+37 more)
 
 ### Community 30 - "settle.ts"
-Cohesion: 0.20
-Nodes (18): balances(), benefitShares(), cents(), cleanSplit(), equalShares(), evenSplit(), fundingShares(), lineTransfers() (+10 more)
+Cohesion: 0.19
+Nodes (19): balances(), benefitShares(), cents(), cleanSplit(), equalShares(), evenSplit(), fundingShares(), lineTransfers() (+11 more)
 
 ### Community 31 - "route"
-Cohesion: 0.13
-Nodes (26): Budgets table, cra_check_report(), cra_income_insights(), cra_partner_insights(), create_link_token(), create_link_token_for_payment(), create_user_token(), get_access_token() (+18 more)
+Cohesion: 0.15
+Nodes (24): cra_check_report(), cra_income_insights(), cra_partner_insights(), create_link_token(), create_link_token_for_payment(), create_user_token(), get_access_token(), get_accounts() (+16 more)
 
 ### Community 32 - "auth.users"
 Cohesion: 0.12
-Nodes (15): on_auth_user_created, profiles_updated_at, public.handle_new_user(), public.profiles, private.my_herd_id(), public.herd_members, private.effective_plan(), public.plan_for() (+7 more)
+Nodes (15): on_auth_user_created, profiles_updated_at, public.handle_new_user(), public.profiles, accounts_private_by_connector, herd_invites_herd_id_idx, public.accounts_private_by_connector(), public.herd_invites (+7 more)
 
 ### Community 33 - "compilerOptions"
 Cohesion: 0.08
@@ -406,26 +405,26 @@ Nodes (23): compilerOptions, allowImportingTsExtensions, allowJs, esModuleIntero
 
 ### Community 34 - "app/_layout.tsx"
 Cohesion: 0.10
-Nodes (21): navThemes, queryClient, RootLayout(), RootNavigator(), CrashFallback(), RootErrorBoundary, DialogHost(), getSnapshot() (+13 more)
+Nodes (20): navThemes, queryClient, RootLayout(), RootNavigator(), BootLoading(), CrashFallback(), RootErrorBoundary, DialogHost() (+12 more)
 
 ### Community 35 - "dialog.tsx"
 Cohesion: 0.24
 Nodes (14): DialogCard(), emit(), resolve(), cancelButton(), DialogButton, DialogOptions, DialogRequest, dismissAction() (+6 more)
 
 ### Community 36 - "plaid-webhook/index.ts"
-Cohesion: 0.13
-Nodes (16): getKey(), keyCache, missCache, plaid, noteLoginRequired(), classifyWebhook(), PlaidJwk, PlaidWebhookBody (+8 more)
+Cohesion: 0.14
+Nodes (15): getKey(), keyCache, missCache, plaid, classifyWebhook(), PlaidJwk, PlaidWebhookBody, sha256Hex() (+7 more)
 
 ### Community 37 - "jev.ts"
-Cohesion: 0.16
-Nodes (19): Task 4: Triage: review priority and the split hint, askJev(), AskOpts, asObject(), isNumber(), JEV_CLIENT, JEV_CONCURRENCY, JEV_MAX_RETRY_WAIT_MS (+11 more)
+Cohesion: 0.13
+Nodes (25): Review Focus, Task 2: The Jev client, Task 3: Categorization through Jev, Task 4: Triage: review priority and the split hint, Task 7: Measurement and docs, Task 8: Dev rollout, end to end, and the PR, askJev(), AskOpts (+17 more)
 
-### Community 38 - "public.accounts"
-Cohesion: 0.08
-Nodes (32): accounts_item_id_idx, accounts_updated_at, accounts_user_id_idx, plaid_items_updated_at, plaid_items_user_id_idx, public.accounts, public.plaid_items, public.plaid_tokens (+24 more)
+### Community 38 - "20260926130000_phase9b_herds.sql"
+Cohesion: 0.10
+Nodes (17): budgets_updated_at, public.budgets, public.monthly_category_totals, accounts_herd_id_idx, categories_herd_id_idx, category_in_herd, herds_updated_at, plaid_items_herd_id_idx (+9 more)
 
 ### Community 39 - "App1.tsx"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (14): App(), Endpoint(), Header(), Link(), Items(), Products(), QuickstartRoot(), Context (+6 more)
 
 ### Community 40 - "Endpoint/index.tsx"
@@ -433,44 +432,44 @@ Cohesion: 0.18
 Nodes (13): Props, Error(), errorPaths, Props, Identity(), Props, Props, Table() (+5 more)
 
 ### Community 41 - "aiAllowed"
-Cohesion: 0.11
-Nodes (24): Global Constraints, Phase 12d — Jev Decisions Implementation Plan, Where this plan departs from the spec, Phase 14a handoff: plans and limits, State of dev, Things to know, Waits on Pedro, What shipped (+16 more)
+Cohesion: 0.07
+Nodes (37): Profile, Global Constraints, Phase 12d — Jev Decisions Implementation Plan, Where this plan departs from the spec, Phase 14a handoff: plans and limits, State of dev, Things to know, Waits on Pedro (+29 more)
 
 ### Community 42 - "push-events.ts"
-Cohesion: 0.11
-Nodes (34): budgetLevel(), budgetLevelToSend(), canSeeAccount(), changedPrices(), daysRemaining(), graceCopy(), herdJoinedCopy(), isLargeOutflow() (+26 more)
+Cohesion: 0.12
+Nodes (32): budgetLevel(), budgetLevelToSend(), canSeeAccount(), changedPrices(), daysRemaining(), graceCopy(), herdJoinedCopy(), isLargeOutflow() (+24 more)
 
 ### Community 43 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+11 more)
 
 ### Community 44 - "20261006120000_phase12c_crowd_labels.sql"
-Cohesion: 0.17
-Nodes (10): ae_transactions_crowd_label, community_labels_merchant, consents_forget_on_delete, consents_one_active, private.consents_forget_on_delete(), private.contribute_crowd_label(), public.community_labels, public.community_tallies() (+2 more)
+Cohesion: 0.12
+Nodes (14): ae_transactions_crowd_label, community_labels_merchant, consents_forget_on_delete, consents_one_active, private.consents_forget_on_delete(), private.contribute_crowd_label(), private.label_contributor(), public.community_labels (+6 more)
 
-### Community 45 - "public.budgets"
-Cohesion: 0.67
-Nodes (3): budgets_updated_at, public.budgets, public.monthly_category_totals
+### Community 45 - "merge.test.ts"
+Cohesion: 0.12
+Nodes (21): Dev state, Fixed after review, Phase 14b handoff — plan lifecycle and reconnect merge, Verified, Waits on Pedro (production), What shipped, Task 5: Run the merge in every sync, allRows() (+13 more)
 
 ### Community 46 - "transaction/[id].tsx"
-Cohesion: 0.11
-Nodes (41): CategoriesScreen(), CategoryLine(), KIND_LABEL, sectionLabel, sheetKey(), formatDate(), shortDate(), TransactionScreen() (+33 more)
+Cohesion: 0.18
+Nodes (34): formatDate(), shortDate(), TransactionScreen(), AlertSheet(), AlertSheetSeed, SheetTarget, DetailLine(), AskButton() (+26 more)
 
 ### Community 47 - "transaction-filters.ts"
-Cohesion: 0.09
-Nodes (39): ActiveChip(), compareByDate(), formatSectionDate(), noMatchMessage(), Open, TransactionsScreen(), CategoryPicker(), PickRow() (+31 more)
+Cohesion: 0.10
+Nodes (39): ActiveChip(), compareByDate(), formatSectionDate(), noMatchMessage(), Open, TransactionsScreen(), MerchantPicker(), Props (+31 more)
 
-### Community 48 - "public.category_overrides"
-Cohesion: 0.48
-Nodes (6): category_overrides_builtin_only, category_overrides_updated_at, public.category_overrides, public.category_overrides_builtin_only(), public.user_categories, public.user_categories
+### Community 48 - "public.categories"
+Cohesion: 0.25
+Nodes (11): public.categories, categories_enforce_tree, categories_parent_id_idx, categories_user_id_idx, public.categories_enforce_tree(), category_overrides_builtin_only, category_overrides_updated_at, public.category_overrides (+3 more)
 
 ### Community 49 - "sync.test.ts"
-Cohesion: 0.11
-Nodes (12): AiCategory, loadExistingRows(), answerGas(), Call, CATEGORY_ROWS, fixAndShare(), gasAnswer(), ITEM (+4 more)
+Cohesion: 0.12
+Nodes (11): loadExistingRows(), answerGas(), Call, CATEGORY_ROWS, fixAndShare(), gasAnswer(), ITEM, judged() (+3 more)
 
 ### Community 50 - "plaid.ts"
-Cohesion: 0.23
-Nodes (14): readFunctionError(), BANK_DEPENDENT_KEYS, invalidateBankData(), useConnectBank(), useDisconnectBank(), useSyncTransactions(), planLimitMessage(), HIDDEN_DEPENDENT_KEYS (+6 more)
+Cohesion: 0.11
+Nodes (25): BANK_DEPENDENT_KEYS, invalidateBankData(), useConnectBank(), useDisconnectBank(), useSandboxTools(), useSyncTransactions(), planLimitMessage(), HIDDEN_DEPENDENT_KEYS (+17 more)
 
 ### Community 51 - "compilerOptions"
 Cohesion: 0.11
@@ -480,21 +479,21 @@ Nodes (17): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, m
 Cohesion: 0.11
 Nodes (17): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+9 more)
 
-### Community 53 - "connections.ts"
-Cohesion: 0.09
-Nodes (34): Phase 6 — Connections & Control Implementation Plan, Review Focus, Task 1: Storage — status check and closed grants, Task 2: Pure decisions — `connections.ts`, archived snapshots, shared claim, Task 3: `disconnectItem` + `plaid-disconnect-item`, Task 4: Duplicate guard in `plaid-exchange-token`, Task 8: Verification on the emulator and linked DB, Task 9: Docs and PR (+26 more)
+### Community 53 - "syncItem"
+Cohesion: 0.06
+Nodes (55): What shipped, Global Constraints, Phase 5 — Recurring Transactions and Bills Radar Implementation Plan, Global Constraints, Phase 6 — Connections & Control Implementation Plan, Review Focus, Task 1: Storage — status check and closed grants, Task 2: Pure decisions — `connections.ts`, archived snapshots, shared claim (+47 more)
 
 ### Community 54 - "paywall.ts"
-Cohesion: 0.17
-Nodes (20): activePeriod(), baseOf(), BOUGHT, deleteWarning(), foreignStoreProduct(), onDeviceStore(), ORDER, ownPaidPlan() (+12 more)
+Cohesion: 0.14
+Nodes (30): PaywallScreen(), activePeriod(), afterPurchase(), baseOf(), BOUGHT, deleteWarning(), elsewhereNotice(), foreignStoreProduct() (+22 more)
 
-### Community 55 - "enforce.ts"
-Cohesion: 0.06
-Nodes (44): Dev state, Fixed after review, Phase 14b handoff — plan lifecycle and reconnect merge, Verified, Waits on Pedro (production), What shipped, Global Constraints, Phase 14b — Plan Lifecycle and Reconnect Merge Implementation Plan (+36 more)
+### Community 55 - "plaid-exchange-token/index.ts"
+Cohesion: 0.10
+Nodes (30): Task 4: Bank limits and history depth in link-token and exchange-token, Phase 14b — Plan Lifecycle and Reconnect Merge Implementation Plan, Review Focus, Task 1: The enforcer's decision (pure), Task 2: The `plan-enforcer` function and its daily cron, Task 4: The merge plan (pure), Task 6: Live verification on dev, Task 7: Docs, handoff, PR (+22 more)
 
-### Community 56 - "_shared/two-factor.ts"
+### Community 56 - "alert-sheet.tsx"
 Cohesion: 0.24
-Nodes (14): claimsOfRequest(), claimsOfToken(), hasPasswordMethod(), markableSession(), MAX_WRONG_CODES, MAX_WRONG_CODES_PER_USER, reservedAttempt(), secondStepRequired() (+6 more)
+Nodes (18): AlertSheetForm(), Props, Row(), TransactionAlertsList(), useDeleteTransactionAlert(), useSetTransactionAlertEnabled(), useUpsertTransactionAlert(), AlertDraft (+10 more)
 
 ### Community 57 - "goals.py"
 Cohesion: 0.31
@@ -508,32 +507,32 @@ Nodes (7): af_transactions_answer_questions, ah_transactions_reopen_question, ak
 Cohesion: 0.13
 Nodes (15): devDependencies, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, sass, sass-embedded (+7 more)
 
-### Community 60 - "public.leave_herd"
-Cohesion: 0.12
-Nodes (11): merchant_rules_updated_at, public.merchant_rules, herds_updated_at, public.herds, accounts_private_by_connector, herd_invites_herd_id_idx, public.herd_invites, public.leave_herd() (+3 more)
+### Community 60 - "20261128172728_advisor_fk_indexes.sql"
+Cohesion: 0.08
+Nodes (22): public.plaid_category_map, public.recurring_streams, recurring_streams_updated_at, recurring_streams_user_next_idx, merchant_rules_updated_at, public.merchant_rules, recurring_streams_herd_next_idx, public.ai_category_cache (+14 more)
 
 ### Community 61 - "plaid-log.ts"
 Cohesion: 0.13
-Nodes (24): Context, File Structure, Global Constraints, Out of scope, Plaid Logging Implementation Plan, Review Focus, Task 0: Branch and plan copy, Task 2: The `plaid_events` table (+16 more)
+Nodes (25): Context, File Structure, Global Constraints, Out of scope, Plaid Logging Implementation Plan, Review Focus, Task 0: Branch and plan copy, Task 1: `loggable` carries the request id (+17 more)
 
 ### Community 62 - "Test-Driven Development (TDD)"
 Cohesion: 0.06
 Nodes (29): Common Rationalizations, Debugging Integration, Example: Bug Fix, Final Rule, Good Tests, GREEN - Minimal Code, Overview, Red Flags - STOP and Start Over (+21 more)
 
 ### Community 63 - "20261015150000_phase16e2_two_factor_sessions.sql"
-Cohesion: 0.24
-Nodes (7): private.session_verified(), public.two_factor_failures, public.two_factor_sessions, two_factor_failures_session_idx, two_factor_sessions_user_id_idx, public.take_two_factor_attempt(), two_factor_failures_user_idx
+Cohesion: 0.22
+Nodes (8): private.my_herd_id(), private.session_verified(), public.two_factor_failures, public.two_factor_sessions, two_factor_failures_session_idx, two_factor_sessions_user_id_idx, public.take_two_factor_attempt(), two_factor_failures_user_idx
 
 ### Community 64 - "devDependencies"
 Cohesion: 0.17
 Nodes (12): devDependencies, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, @types/react, @types/react-dom (+4 more)
 
 ### Community 65 - "Phase 14: monetization"
-Cohesion: 0.07
-Nodes (30): CHUNK_SIZE, chunkKey(), createSecureStorage(), KeyValueStore, SecureBackend, split(), bigSession, Bank limits the margin allows (+22 more)
+Cohesion: 0.08
+Nodes (23): Bank limits the margin allows, Buying, Counting banks, Later, Milestones, Needs from Pedro and Kelvyn, Per subscription, after the store's cut, Phase 14: monetization (+15 more)
 
 ### Community 66 - "backups/src/components/AppRoutes.tsx"
-Cohesion: 0.33
+Cohesion: 0.29
 Nodes (6): AppRoutes(), PageOne(), configuration, PageThree(), plaidClient, PageTwo()
 
 ### Community 67 - "herd/index.ts"
@@ -541,12 +540,12 @@ Cohesion: 0.33
 Nodes (8): CODE_LENGTH, describeMembershipError(), formatCode(), generateCode(), HerdRequest, MAX_MEMBERS, normalizeCode(), parseHerdRequest()
 
 ### Community 68 - "backups/src/App.tsx"
-Cohesion: 0.36
+Cohesion: 0.29
 Nodes (4): App(), Header(), Navigation(), @clerk/clerk-react
 
 ### Community 69 - "push-cron.ts"
-Cohesion: 0.12
-Nodes (31): addDays(), billCopy(), digestBody(), digestDue(), MORNING_HOUR, Prefs, RECAP_HOUR, recapFromSpend() (+23 more)
+Cohesion: 0.13
+Nodes (28): addDays(), billCopy(), digestBody(), digestDue(), MORNING_HOUR, RECAP_HOUR, recapFromSpend(), reconnectReminderCopy() (+20 more)
 
 ### Community 70 - "mobile/tsconfig.json"
 Cohesion: 0.22
@@ -572,13 +571,13 @@ Nodes (8): scripts, android, ios, lint, start, test, typecheck, web
 Cohesion: 0.29
 Nodes (8): FORWARDED_LINK_EVENTS, ForwardedLinkEvent, linkEventBody, LinkEventLike, linkExitBody, LinkExitLike, phonePlatform(), Task 6: The app reports Link exits
 
-### Community 76 - "20260928120000_phase9d_who_paid.sql"
-Cohesion: 0.36
-Nodes (7): ab_accounts_owner, ab_transactions_paid_by, accounts_owner_reapply, private.is_herd_member(), public.accounts_owner(), public.accounts_owner_reapply(), public.transactions_paid_by()
+### Community 76 - "public.accounts"
+Cohesion: 0.15
+Nodes (23): accounts_item_id_idx, accounts_updated_at, accounts_user_id_idx, plaid_items_updated_at, plaid_items_user_id_idx, public.accounts, public.plaid_items, public.plaid_tokens (+15 more)
 
 ### Community 77 - "plan-banner.test.ts"
-Cohesion: 0.14
-Nodes (10): contentWidth(), isWide(), TABLET_MIN_WIDTH, TWO_COLUMN_MIN_WIDTH, twoColumns(), days(), planBanner(), PlanInfo (+2 more)
+Cohesion: 0.15
+Nodes (10): contentWidth(), isWide(), TABLET_MIN_WIDTH, TWO_COLUMN_MIN_WIDTH, twoColumns(), createModalGate(), defaultTimers, MODAL_SETTLE_MS (+2 more)
 
 ### Community 78 - "stop-server.sh"
 Cohesion: 0.52
@@ -590,11 +589,11 @@ Nodes (7): dependencies, @clerk/clerk-react, lucide-react, plaid, react, react-d
 
 ### Community 81 - "lib/accounts.ts"
 Cohesion: 0.13
-Nodes (17): accountGroup, Balanced, GROUP_LABEL, GROUP_ORDER, groupAccounts(), netWorth(), signedBalance(), Account (+9 more)
+Nodes (17): accountGroup, Balanced, GROUP_LABEL, GROUP_ORDER, groupAccounts(), netWorth(), signedBalance(), Verified live (Pixel_7 emulator, test user) (+9 more)
 
 ### Community 82 - "Phase 9: names, herds (shared households), who paid, and the production project"
 Cohesion: 0.25
-Nodes (7): 9b: Herd foundation (refactor, no visible change), 9c: Herd membership, Context, Later (not planned in detail), Phase 9: names, herds (shared households), who paid, and the production project, Track P: production project (Ouroboros account), Verification (every milestone)
+Nodes (8): 9b: Herd foundation (refactor, no visible change), 9c: Herd membership, 9d: Who paid, Context, Later (not planned in detail), Phase 9: names, herds (shared households), who paid, and the production project, Track P: production project (Ouroboros account), Verification (every milestone)
 
 ### Community 83 - "devDependencies"
 Cohesion: 0.40
@@ -612,21 +611,33 @@ Nodes (5): scripts, build, dev, lint, preview
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, preview
 
-### Community 88 - "ai.ts"
-Cohesion: 0.09
-Nodes (31): Review Focus, Task 2: The Jev client, Task 3: Categorization through Jev, Task 7: Measurement and docs, Task 8: Dev rollout, end to end, and the PR, `category_source = 'ai'`, unchanged., Concurrency, Global constraints (+23 more)
+### Community 88 - "sync.ts"
+Cohesion: 0.10
+Nodes (36): File structure, Task 1: `ai.ts` — the prompt, the cache key, and the reply, Task 2: The migration — the switch and the global cache, Task 3: Sync runs the pass, `category_source = 'ai'`, unchanged., Concurrency, Surface 1: categorization (replaces 12b Haiku), Testing (+28 more)
 
 ### Community 89 - "notify.ts"
-Cohesion: 0.14
-Nodes (26): ALWAYS_ON, askCollapseKey(), budgetCopy(), budgetsOnTrack(), CHOOSE_DAYS, DEFAULT_PREFS, DeliveryPlan, ExpoTicket (+18 more)
+Cohesion: 0.15
+Nodes (19): ALWAYS_ON, budgetsOnTrack(), CHOOSE_DAYS, DEFAULT_PREFS, DeliveryPlan, inQuietHours(), joinAnd(), localParts() (+11 more)
 
-### Community 90 - "reports.tsx"
-Cohesion: 0.16
-Nodes (23): Legend(), PersonRow(), ReportsScreen(), sectionLabel, CategoriesById, groupIdOf(), MonthlyPersonTotal, MonthlyTotal (+15 more)
+### Community 90 - "reports.ts"
+Cohesion: 0.13
+Nodes (21): CategoriesById, MonthlyPersonTotal, MonthlyTotal, buildCashFlow(), buildCategorySlices(), buildGroupBreakdown(), buildPersonSpending(), CashFlowMonth (+13 more)
 
 ### Community 97 - "backups/package.json"
 Cohesion: 0.10
 Nodes (20): eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, lucide-react, plaid, react (+12 more)
+
+### Community 116 - "public.balance_snapshots"
+Cohesion: 0.20
+Nodes (8): balance_snapshots_user_date_idx, public.balance_snapshots, public.daily_net_worth, balance_snapshots_herd_date_idx, public.daily_net_worth, public.daily_net_worth, balance_snapshots_account_herd_idx, balance_snapshots_user_id_idx
+
+### Community 117 - "_shared/transaction-alerts.ts"
+Cohesion: 0.23
+Nodes (13): transactionAlertItems(), alertCopy(), alertDedupeKey(), AlertRule, alertsUnlimited(), AlertTx, atFreeAlertLimit(), formatAbs() (+5 more)
+
+### Community 118 - "recurring.tsx"
+Cohesion: 0.26
+Nodes (12): Props, RecurringRow(), MerchantRule, MerchantRules, streamName(), rules, validateDisplayName(), RecurringStream (+4 more)
 
 ### Community 125 - "Visual Companion Guide"
 Cohesion: 0.10
@@ -640,17 +651,17 @@ Nodes (19): Bulletproofing Elements, Creation Log: Systematic Debugging Skill, E
 Cohesion: 0.11
 Nodes (18): 1. Problem statement (REQUIRED), 2. Triage verdict (REQUIRED), 3. Environment (REQUIRED), 4. Sessions examined (REQUIRED), 5. Timeline (REQUIRED), 6.1 Skill timeline, 6.2 Plan adherence, 6.3 Repeated work (+10 more)
 
-### Community 128 - "Phase 8: transaction review"
-Cohesion: 0.33
-Nodes (5): Data, Decisions, Goal, Phase 8: transaction review, Sync: carry user data from pending to posted
+### Community 128 - "supabase.ts"
+Cohesion: 0.21
+Nodes (9): Backend, pickBackend(), pickRevenueCatKey(), real, sandbox, sessionStorage, expo-secure-store, react-native-url-polyfill (+1 more)
 
 ### Community 129 - "Phase 7 — Categories: groups, custom categories, rules, merchant renaming (design)"
-Cohesion: 0.13
-Nodes (16): Task 1: Migration — category groups, detailed map, backfill, 7a — server, 7a — storage: `<ts>_phase7a_category_groups.sql`, 7b — server: `delete-category` (new, JWT-verified), 7b — storage: `<ts>_phase7b_custom_categories.sql`, Community categorization: groundwork only, Decisions, Deferred (+8 more)
+Cohesion: 0.15
+Nodes (13): Task 1: Migration — category groups, detailed map, backfill, 7b — server: `delete-category` (new, JWT-verified), 7b — storage: `<ts>_phase7b_custom_categories.sql`, Community categorization: groundwork only, Decisions, Deferred, Known and accepted, Milestone 7b — Custom categories and built-in overrides (+5 more)
 
 ### Community 130 - "push-send.ts"
-Cohesion: 0.27
-Nodes (12): Channel, prefsFrom(), tokensToDrop(), deliver(), DeliverResult, flushDue(), hasDedupe(), loadPrefs() (+4 more)
+Cohesion: 0.18
+Nodes (16): Channel, ExpoTicket, NotifyType, Prefs, prefsFrom(), tokensToDrop(), deliver(), DeliverResult (+8 more)
 
 ### Community 131 - "Code Review Reception"
 Cohesion: 0.12
@@ -664,13 +675,13 @@ Nodes (16): Documentation Variants to Test, Expected Results, Next Steps, NULL (
 Cohesion: 0.12
 Nodes (17): Common Mistakes (Same as TDD), Example: TDD Skill Bulletproofing, GREEN Phase: Write Minimal Skill (Make It Pass), Initial Test (Failed), Iteration 1 - Add Counter, Iteration 2 - Add Foundational Principle, Meta-Testing (When GREEN Isn't Working), Overview (+9 more)
 
-### Community 134 - "AppText"
-Cohesion: 0.18
-Nodes (29): JoinInviteScreen(), BankStep(), BudgetStep(), Heading(), NameStep(), NotificationsStep(), OnboardingScreen(), PlansStep() (+21 more)
+### Community 134 - "onboarding.tsx"
+Cohesion: 0.11
+Nodes (44): BankScreen(), connectedOn(), NotificationsScreen(), BankStep(), BudgetStep(), Heading(), NameStep(), NotificationsStep() (+36 more)
 
 ### Community 135 - "purchases.ts"
-Cohesion: 0.20
-Nodes (11): pickBackend(), pickRevenueCatKey(), canManage(), manageFallbackUrl(), PaidPlan, Period, apiKey, identified (+3 more)
+Cohesion: 0.19
+Nodes (13): PaidPlan, Period, ensurePurchaser(), PurchaserDeps, apiKey, identified, readyToBuy(), refreshPlan() (+5 more)
 
 ### Community 136 - "Finishing a Development Branch"
 Cohesion: 0.12
@@ -696,13 +707,13 @@ Nodes (15): 1. Authority, 2. Commitment, 3. Scarcity, 4. Social Proof, 5. Unity,
 Cohesion: 0.12
 Nodes (16): Bulletproofing Against Rationalization, Code Examples, Common Rationalizations for Skipping Testing, Directory Structure, Discovery Workflow, Flowcharts, Match the Form to the Failure, Overview (+8 more)
 
-### Community 142 - "Task 4: The preset sheet"
-Cohesion: 0.13
-Nodes (16): Preset, PresetLine, useReplaceBudgets(), File structure, Global Constraints, Phase 13: preset budgets — Implementation Plan, Review Focus, Task 3: `useReplaceBudgets` (+8 more)
+### Community 142 - "rollupByGroup"
+Cohesion: 0.11
+Nodes (17): rollupByGroup(), Aggregation: one `security_invoker` view, Budgets table, Decisions, Phase 3 — Budgets and cash-flow reports (design), Screens, 7a — client, 7a — server (+9 more)
 
-### Community 143 - "PlanScreen"
-Cohesion: 0.14
-Nodes (22): PlanScreen(), bankUsage(), herdPayer(), PlanLimits, planSummary(), shortDate(), readyToBuy(), refreshPlan() (+14 more)
+### Community 143 - "Task 5: The paywall"
+Cohesion: 0.18
+Nodes (13): herdPayer(), PlanLimits, useOfferings(), useHerdPayer(), Not verified yet: live purchases (plan Task 7, Steps 1 and 3–8), Not in this plan, Task 1: Map a RevenueCat subscriber to a subscription row (pure), Task 3: What the Plan screen and paywall say (pure) (+5 more)
 
 ### Community 144 - "subagent-driven-development/SKILL.md"
 Cohesion: 0.13
@@ -717,8 +728,8 @@ Cohesion: 0.13
 Nodes (14): AI is cheap by comparison, AI money assistant, Control and household, Decisions vs sentences (Phase 12d), Depth, How the tiers work, Monetization — direction, not a commitment, Open questions (+6 more)
 
 ### Community 147 - "20261023140000_push_notifications.sql"
-Cohesion: 0.15
-Nodes (13): private.label_contributor(), al_transaction_questions_push, al_transactions_question_answered, notification_log_due_idx, notification_prefs_updated_at, plaid_items_login_required_idx, private.enqueue_push(), private.notify_question_answered() (+5 more)
+Cohesion: 0.09
+Nodes (19): al_transaction_questions_push, al_transactions_question_answered, notification_log_due_idx, notification_prefs_updated_at, plaid_items_login_required_idx, private.notify_question_answered(), private.notify_question_asked(), public.notification_category_spend() (+11 more)
 
 ### Community 148 - "push.ts"
 Cohesion: 0.17
@@ -736,13 +747,13 @@ Nodes (6): reportCrash(), sentryDsn(), dsn, initCrashReporting(), reportRendered
 Cohesion: 0.15
 Nodes (9): Address "Spirit vs Letter" Arguments, Build Rationalization Table, Bulletproofing Skills Against Rationalization, Bulletproofing Skills Against Rationalization, Close Every Loophole Explicitly, Create Red Flags List, Update SDO for Violation Symptoms, Flowchart Usage (+1 more)
 
-### Community 152 - "14d-1 — Android launch readiness"
-Cohesion: 0.15
-Nodes (12): 14d-1 — Android launch readiness, 14d-2 — iOS, Decisions for Pedro (answer before Task 1), Global Constraints, Not in this plan, Phase 14d — Launch Readiness (Android, then iOS) Implementation Plan, Task 10: App Store products, an iOS build, and a live sandbox run, Task 11: 14d-2 docs, handoff, PR (+4 more)
+### Community 152 - "ownPaidPlan"
+Cohesion: 0.18
+Nodes (11): canManage(), ownPaidPlan(), What shipped, 14d-2 — iOS, Decisions for Pedro (answer before Task 1), Global Constraints, Not in this plan, Phase 14d — Launch Readiness (Android, then iOS) Implementation Plan (+3 more)
 
 ### Community 153 - "useCategories"
-Cohesion: 0.13
-Nodes (23): Category, countCategoryTransactions(), useCategories(), useCreateCategory(), useDeleteCategory(), useUpdateCategory(), Final verification, Global Constraints (+15 more)
+Cohesion: 0.19
+Nodes (13): useCategories(), useSetTransactionCategory(), useTransactions(), Final verification, Global Constraints, Phase 2 Transaction Sync Implementation Plan, Task 1: Schema and seed data, Task 2: Pure categorization logic + tests (+5 more)
 
 ### Community 154 - "Brainstorming"
 Cohesion: 0.17
@@ -765,12 +776,12 @@ Cohesion: 0.18
 Nodes (11): Avoid assuming tools are installed, Create verifiable intermediate outputs, MCP tool references, Next steps, Package dependencies, Returns: "OK" or lists conflicts, Runtime environment, Technical notes (+3 more)
 
 ### Community 159 - "Phase 2 — Transaction sync and categorized feed"
-Cohesion: 0.18
-Nodes (10): `categories`, Context, Deferred, Phase 2 — Transaction sync and categorized feed, `plaid_category_map`, `plaid_items` — one added column, Schema, Scope (+2 more)
+Cohesion: 0.17
+Nodes (11): App layer, `categories`, Context, Deferred, Phase 2 — Transaction sync and categorized feed, `plaid_category_map`, `plaid_items` — one added column, Schema (+3 more)
 
-### Community 160 - "Amount"
-Cohesion: 0.15
-Nodes (13): Props, SpendingDonut(), Amount(), groupDigits(), CategorySlice, Global Constraints, Phase 7a — Category Taxonomy Implementation Plan, App layer (+5 more)
+### Community 160 - "public.transaction_alerts"
+Cohesion: 0.29
+Nodes (8): private.enforce_transaction_alert_limit(), private.set_transaction_alert_updated_at(), public.transaction_alerts, transaction_alerts_free_limit, transaction_alerts_shape_uidx, transaction_alerts_updated_at, transaction_alerts_user_enabled_idx, transaction_alerts_category_id_idx
 
 ### Community 161 - "Stripe subscriptions: design (ready to build, not scheduled)"
 Cohesion: 0.18
@@ -781,8 +792,8 @@ Cohesion: 0.24
 Nodes (10): addToPhoneCalendar(), CalendarEventDraft, eventFor(), nextOnOrAfter(), parse(), Stream, day(), draft (+2 more)
 
 ### Community 163 - "ref_react"
-Cohesion: 0.10
-Nodes (41): ForgotPasswordScreen(), SignInScreen(), SignUpScreen(), JoinScreen(), ResetPasswordScreen(), lastSent, Props, CodeEntry() (+33 more)
+Cohesion: 0.12
+Nodes (38): KIND_LABEL, sectionLabel, lastSent, Props, Props, KIND_LABEL, Props, Props (+30 more)
 
 ### Community 164 - "issue.md"
 Cohesion: 0.20
@@ -797,24 +808,24 @@ Cohesion: 0.20
 Nodes (10): Avoid deeply nested references, Naming conventions, Pattern 1: High-level guide with references, Pattern 2: Domain-specific organization, Pattern 3: Conditional details, Progressive disclosure patterns, Skill structure, Structure longer reference files with table of contents (+2 more)
 
 ### Community 167 - "carryForward"
-Cohesion: 0.15
-Nodes (12): Handoff: Phase 8 done, transaction review (2026-09-25), Things to know, Verified live (emulator), What shipped, Handoff: Phase 9d done, who paid (2026-09-28), Things to know, Verified on dev, What shipped (+4 more)
+Cohesion: 0.13
+Nodes (16): Handoff: Phase 8 done, transaction review (2026-09-25), Things to know, Verified live (emulator), What shipped, Handoff: Phase 9d done, who paid (2026-09-28), Things to know, Verified on dev, What shipped (+8 more)
 
 ### Community 168 - "Phase 2.5 (second half) — Plaid webhooks"
 Cohesion: 0.20
 Nodes (9): App freshness, Context, Dev tools, Phase 2.5 (second half) — Plaid webhooks, Registration, Routing, Testing, Timing: reply, then sync (+1 more)
 
-### Community 169 - "bank/[id].tsx"
-Cohesion: 0.21
-Nodes (18): BankScreen(), connectedOn(), AccountRow(), Chips(), EmptyState(), memberChips(), useSandboxTools(), PlaidItem (+10 more)
-
-### Community 170 - "open-balance.ts"
-Cohesion: 0.31
-Nodes (9): balances(), benefitShares(), equalShares(), fundingShares(), SettleMember, Settlement, SharedLine, Shares (+1 more)
-
-### Community 171 - "paywall.tsx"
+### Community 169 - "secure-storage.test.ts"
 Cohesion: 0.29
-Nodes (13): Notice(), PaywallScreen(), afterPurchase(), elsewhereNotice(), offeringsErrorDetail(), paywallTiers(), paywallUnavailableWarning(), storeName() (+5 more)
+Nodes (7): CHUNK_SIZE, chunkKey(), createSecureStorage(), KeyValueStore, SecureBackend, split(), bigSession
+
+### Community 170 - "notify.test.ts"
+Cohesion: 0.18
+Nodes (18): askCollapseKey(), budgetCopy(), formatMoney(), priceCopy(), questionAskedCopy(), settleCopy(), NOW, NY (+10 more)
+
+### Community 171 - "rls-check.mjs"
+Cohesion: 0.20
+Nodes (9): Task 1: Migration — `category_source`, `corrected_from`, the trigger, Task 2: `replace_budgets` — swap the herd's budgets in one transaction, Task 2: RLS check covers plans and subscriptions, [arg, joiner, host], block(), claims(), counts, dir (+1 more)
 
 ### Community 172 - "Tusky — agent notes"
 Cohesion: 0.22
@@ -833,7 +844,7 @@ Cohesion: 0.22
 Nodes (9): Commands, Known issues, Production (real data), Reading the Plaid log, Secrets, Settings outside the repo, State (2026-10-06), Suspending a user (+1 more)
 
 ### Community 176 - "legacy/src/App.tsx"
-Cohesion: 0.29
+Cohesion: 0.36
 Nodes (3): App(), Header(), Navigation()
 
 ### Community 177 - "fablize"
@@ -844,9 +855,9 @@ Nodes (7): 1. Multi-story loop (2+ sequential stories), 2. Deep investigation (d
 Cohesion: 0.25
 Nodes (7): Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file, Parallel dispatch, Personal skills directory, Prompt filling, Subagent support
 
-### Community 179 - "Handoff — state at end of 2026-09-22, and what to do next"
-Cohesion: 0.25
-Nodes (7): Gotcha: Plaid Link OAuth does not survive the emulator, Handoff — state at end of 2026-09-22, and what to do next, Next feature: Phase 3, Open items, small, Testing notes, Verified live today (test user, Pixel_7 emulator unless noted), Where the project is
+### Community 179 - "open-link.test.ts"
+Cohesion: 0.31
+Nodes (7): LINK_FAILED_TITLE, linkFailedMessage(), LinkHow, LinkOpener, openResolvedLink(), root, sourceFiles()
 
 ### Community 180 - "Welcome to your Expo app 👋"
 Cohesion: 0.29
@@ -888,21 +899,21 @@ Nodes (6): Platform Adaptation, Red Flags, Skill Priority, The Rule, Tusky repo,
 Cohesion: 0.29
 Nodes (7): 1. Explicit Negation in Rules, 2. Entry in Rationalization Table, 3. Red Flag Entry, 4. Update description, Plugging Each Hole, Re-verify After Refactoring, REFACTOR Phase: Close Loopholes (Stay Green)
 
-### Community 190 - "Phase 12c handoff — crowd labels"
-Cohesion: 0.29
-Nodes (6): Deferred minors (from the review loop), Docs updated (this task), Phase 12c handoff — crowd labels, Production steps — WAIT for Pedro's go-ahead, Remaining manual verification (Pedro) — brief Steps 1–3, not run by this task, Verification results (this task, Step 6)
+### Community 190 - "build-auth-emails.mjs"
+Cohesion: 0.22
+Nodes (6): C, layout(), OUT, small(), templates, v()
 
-### Community 191 - "Phase 3 — Budgets and cash-flow reports (design)"
-Cohesion: 0.40
-Nodes (4): Aggregation: one `security_invoker` view, Decisions, Phase 3 — Budgets and cash-flow reports (design), Screens
+### Community 191 - "20261008120000_phase14a_plans.sql"
+Cohesion: 0.36
+Nodes (6): private.effective_plan(), public.plan_for(), public.plans, public.subscriptions, subscriptions_updated_at, subscriptions_plan_idx
 
-### Community 192 - "use-crowd-prompt.ts"
-Cohesion: 0.32
-Nodes (9): useCrowdPrompt(), afterFix(), CROWD_PROMPT_AFTER, parsePromptState(), PromptState, useCrowdConsent(), useSetCrowdConsent(), Task 7: The one-time prompt after a third fix (+1 more)
+### Community 192 - "Handoff — Phase 4 done (2026-09-22)"
+Cohesion: 0.25
+Nodes (7): Handoff — Phase 4 done (2026-09-22), Known, accepted, Not yet verified — pick this up first, Open items carried forward, START HERE NEXT SESSION, Two pre-existing bugs fixed as a side effect, Verify before trusting anything here
 
 ### Community 193 - "public.transaction_questions"
-Cohesion: 0.22
-Nodes (10): settlements_members, ai_transaction_questions_requeue, private.question_requeues(), public.transaction_questions, transaction_questions_open, transaction_questions_transaction, settlements_from_user_idx, settlements_to_user_idx (+2 more)
+Cohesion: 0.17
+Nodes (13): settlements_members, ai_transaction_questions_requeue, private.question_requeues(), public.shared_lines, public.transaction_questions, transaction_questions_open, transaction_questions_transaction, settlements_from_user_idx (+5 more)
 
 ### Community 194 - "Coordination"
 Cohesion: 0.33
@@ -976,9 +987,9 @@ Nodes (5): Discipline-Enforcing Skills (rules/requirements), Pattern Skills (men
 Cohesion: 0.40
 Nodes (5): GREEN: Write Minimal Skill, Micro-Test Wording Before Full Scenarios, RED-GREEN-REFACTOR for Skills, RED: Write Failing Test (Baseline), REFACTOR: Close Loopholes
 
-### Community 213 - "Handoff — Phase 3 done (2026-09-22), and what to do next"
-Cohesion: 0.33
-Nodes (5): Handoff — Phase 3 done (2026-09-22), and what to do next, Known edge, not a bug, Next: Phase 4 — net worth history, Open items, Verified live (Pixel_7 emulator, test user)
+### Community 213 - "public.mcp_connector_tokens"
+Cohesion: 0.36
+Nodes (5): mcp_connector_tokens_user_id_idx, public.mcp_connector_tokens, mcp_connector_usage_called_at_idx, mcp_connector_usage_token_called_idx, public.mcp_connector_usage
 
 ### Community 214 - "Handoff — Phase 7b done: custom categories and built-in overrides (2026-09-25)"
 Cohesion: 0.40
@@ -1017,8 +1028,8 @@ Cohesion: 0.50
 Nodes (4): Pattern, Reference, Skill Types, Technique
 
 ### Community 223 - "useTheme"
-Cohesion: 0.21
-Nodes (16): CaughtUp(), DeckEdge(), Fling, Progress(), ReviewScreen(), RoundButton(), Stamp(), SwipeCard() (+8 more)
+Cohesion: 0.14
+Nodes (26): CategoryLine(), CaughtUp(), DeckEdge(), Fling, Progress(), ReviewScreen(), RoundButton(), Stamp() (+18 more)
 
 ### Community 224 - "Handoff: Phase 9b done, the herd foundation (2026-09-26)"
 Cohesion: 0.50
@@ -1026,79 +1037,67 @@ Nodes (3): Handoff: Phase 9b done, the herd foundation (2026-09-26), Things to k
 
 ### Community 238 - "README.md"
 Cohesion: 0.20
-Nodes (4): 11a: spending by person and the payer filter, 11b: splits and settle-up, Phase 11: shared money, What we decided with Pedro (2026-09-26)
+Nodes (3): 11a: spending by person and the payer filter, Phase 11: shared money, What we decided with Pedro (2026-09-26)
 
-### Community 251 - "sync.ts"
-Cohesion: 0.19
-Nodes (12): AiAnswer, CustomVerdict, autoReviewIds(), CarriedPayer, ExistingRow, IncomingTxn, partitionAutoReview(), REVIEW_WINDOW_DAYS (+4 more)
+### Community 251 - "14d-1 — Android launch readiness"
+Cohesion: 0.29
+Nodes (7): PlanDetail, 14d-1 — Android launch readiness, Task 3: What the paywall and deletion say (pure), Task 4b: Legal pages on GitHub Pages (D5), Task 6: Release builds through EAS, Task 7: Play products, and a live Play Billing run, Task 8: 14d-1 docs, handoff, PR
 
-### Community 252 - "triage.ts"
-Cohesion: 0.22
-Nodes (12): JevResponse, runTriagePass(), asksSplit(), groupTriage(), PRIORITY_LEVELS, readTriage(), SPLIT_SUGGEST_AT, noul() (+4 more)
+### Community 252 - "planBanner"
+Cohesion: 0.43
+Nodes (4): days(), planBanner(), PlanInfo, NOW
 
 ### Community 253 - "first-run.ts"
+Cohesion: 0.31
+Nodes (8): Gate, gateFor(), nextStep(), ONBOARDING_STEPS, OnboardingStep, previousStep(), stepLabel(), needsSecondStep()
+
+### Community 257 - "ios-usage.test.ts"
 Cohesion: 0.33
-Nodes (6): FirstRunState, Gate, gateFor(), ONBOARDING_STEPS, OnboardingStep, needsSecondStep()
+Nodes (3): app, root, sourceFiles()
 
-### Community 257 - "public.plaid_events"
-Cohesion: 0.83
-Nodes (3): plaid_events_created_idx, plaid_events_user_idx, public.plaid_events
+### Community 258 - "planCategoryDelete"
+Cohesion: 0.60
+Nodes (3): CategoryRow, planCategoryDelete(), readCategoryId()
 
-### Community 261 - "Phase 12d — Jev decisions across Tusky"
-Cohesion: 0.13
-Nodes (15): Architecture, Decisions this design makes, Docs to update, Error handling, Open items for the plan, Phase 12d — Jev decisions across Tusky, Response shapes (from TypeSafe docs), Rollout (+7 more)
+### Community 261 - "Handoff — Phase 7c done: merchant rules and renaming (2026-09-25)"
+Cohesion: 0.50
+Nodes (3): Handoff — Phase 7c done: merchant rules and renaming (2026-09-25), Things to know, Verified live
 
-### Community 262 - "recurring.test.ts"
-Cohesion: 0.21
-Nodes (11): DetectInput, jevRecurringDecide(), RECURRING_ASK_MAX, recurringState(), DATES, detect(), OPTS, pay() (+3 more)
-
-### Community 263 - "File structure"
-Cohesion: 0.20
-Nodes (11): Profile, useSetAiCategorize(), File structure, Global Constraints, Phase 12b: the AI fallback — Implementation Plan, Review Focus, Task 1: `ai.ts` — the prompt, the cache key, and the reply, Task 2: The migration — the switch and the global cache (+3 more)
+### Community 263 - "Phase 12b: the AI fallback — Implementation Plan"
+Cohesion: 0.50
+Nodes (3): Global Constraints, Phase 12b: the AI fallback — Implementation Plan, Review Focus
 
 ### Community 264 - "Phase 14c handoff — purchases"
-Cohesion: 0.20
-Nodes (8): ensurePurchaser(), PurchaserDeps, Deferred minors (from the final review), Dev state, Phase 14c handoff — purchases, Verified, Waits on Pedro, What shipped
+Cohesion: 0.33
+Nodes (5): Deferred minors (from the final review), Dev state, Phase 14c handoff — purchases, Verified, Waits on Pedro
 
 ### Community 265 - "Phase 12: the categorization engine"
 Cohesion: 0.20
-Nodes (10): 12a: learning from your own fixes, 12b: the AI fallback, 12c: crowd labels, Data check (dev, 2026-09-26), Deferred, Known and accepted, Phase 12: the categorization engine, The resolver (+2 more)
+Nodes (12): 12a: learning from your own fixes, 12b: the AI fallback, 12c: crowd labels, Data check (dev, 2026-09-26), Deferred, Known and accepted, Phase 12: the categorization engine, The resolver (+4 more)
 
 ### Community 266 - "Handoff — Phase 5 done (2026-09-23)"
-Cohesion: 0.25
-Nodes (7): Found on the way — read this, Handoff — Phase 5 done (2026-09-23), Known, accepted, Open items, Test data, Verified live (Pixel_7 emulator, test user), What shipped
-
-### Community 267 - "detectCandidates"
-Cohesion: 0.43
-Nodes (7): Task 5: Recurring tiebreak, byStreamKey(), detectCandidates(), detectStreams(), recurringQuestions(), settleNearMisses(), streamKey()
-
-### Community 268 - "Review Focus"
-Cohesion: 0.40
-Nodes (6): Review Focus, Task 1: Pure detector (`detectStreams`, `staleStreamIds`), Task 2: `recurring_streams` table, Task 7: Live verification and docs, staleStreamIds(), StreamRow
-
-### Community 269 - "Tasks"
-Cohesion: 0.40
-Nodes (4): Global Constraints, Phase 7c — Merchant Rules and Renaming Implementation Plan, Tasks, RuleInput
+Cohesion: 0.29
+Nodes (6): Found on the way — read this, Handoff — Phase 5 done (2026-09-23), Known, accepted, Open items, Test data, Verified live (Pixel_7 emulator, test user)
 
 ## Knowledge Gaps
 - **52 isolated node(s):** `RFC-6455`, `@expo/ui`, `expo`, `expo-build-properties`, `expo-dev-client` (+47 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1599 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **68 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1627 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Conventions` connect `rules.ts` to `account.tsx`, `Phase 7 — Categories: groups, custom categories, rules, merchant renaming (design)`, `budgets.tsx`, `AppText`, `File structure`, `revenuecat.ts`, `syncItem`, `PlanScreen`, `recurring.tsx`, `sentry.ts`, `lib/two-factor.ts`, `ref_jsr_std`, `lib.ts`, `custom-ai.ts`, `lib/review.ts`, `category-sheet.tsx`, `app/_layout.tsx`, `ref_react`, `calendar.test.ts`, `jev.ts`, `plaid-webhook/index.ts`, `carryForward`, `aiAllowed`, `Tusky — agent notes`, `transaction/[id].tsx`, `transaction-filters.ts`, `plaid.ts`, `connections.ts`, `paywall.ts`, `enforce.ts`, `plaid-log.ts`, `Phase 14: monetization`, `plan-banner.test.ts`, `ai.ts`, `reports.tsx`, `sync.ts`, `triage.ts`, `first-run.ts`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
+- **Why does `Conventions` connect `rules.ts` to `account.tsx`, `Phase 7 — Categories: groups, custom categories, rules, merchant renaming (design)`, `presets.ts`, `purchases.ts`, `File structure`, `_shared/recurring.ts`, `revenuecat.ts`, `CategoryPicker`, `rollupByGroup`, `queries.ts`, `sentry.ts`, `lib/two-factor.ts`, `ref_jsr_std`, `lib.ts`, `custom-ai.ts`, `lib/review.ts`, `AppText`, `app/_layout.tsx`, `ref_react`, `calendar.test.ts`, `jev.ts`, `plaid-webhook/index.ts`, `carryForward`, `secure-storage.test.ts`, `aiAllowed`, `Tusky — agent notes`, `merge.test.ts`, `transaction/[id].tsx`, `syncItem`, `paywall.ts`, `plaid-log.ts`, `plan-banner.test.ts`, `sync.ts`, `recurring.tsx`, `planBanner`, `first-run.ts`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `AppText()` (e.g. with `Conventions` and `Global Constraints`) actually correct?**
   _`AppText()` has 16 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455`, `@expo/ui`, `expo` to the rest of the system?**
   _52 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `account.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13174603174603175 - nodes in this community are weakly interconnected._
-- **Why does `AppText()` connect `AppText` to `account.tsx`, `theme.ts`, `budgets.tsx`, `presets.ts`, `lib/categories.ts`, `notification-settings.tsx`, `revenuecat.ts`, `syncItem`, `PlanScreen`, `Task 4: The preset sheet`, `rules.ts`, `recurring.tsx`, `queries.ts`, `useCategories`, `category-sheet.tsx`, `Amount`, `ref_react`, `dialog.tsx`, `bank/[id].tsx`, `paywall.tsx`, `transaction/[id].tsx`, `transaction-filters.ts`, `plaid-log.ts`, `reports.tsx`, `useTheme`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
-- **Are the 5 inferred relationships involving `Button()` (e.g. with `Conventions` and `Task 6: Budgets by group or category`) actually correct?**
-  _`Button()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Should `server.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.050921861281826165 - nodes in this community are weakly interconnected._
+- **Why does `AppText()` connect `AppText` to `account.tsx`, `budgets.tsx`, `onboarding.tsx`, `presets.ts`, `lib/categories.ts`, `revenuecat.ts`, `CategoryPicker`, `rules.ts`, `RecurringScreen`, `queries.ts`, `useCategories`, `ref_react`, `dialog.tsx`, `transaction/[id].tsx`, `transaction-filters.ts`, `syncItem`, `paywall.ts`, `alert-sheet.tsx`, `plaid-log.ts`, `useTheme`, `recurring.tsx`?**
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+- **Are the 5 inferred relationships involving `Button()` (e.g. with `Conventions` and `Task 6: Budgets by group or category`) actually correct?**
+  _`Button()` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Should `dataUtilities.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.05325140809011777 - nodes in this community are weakly interconnected._
