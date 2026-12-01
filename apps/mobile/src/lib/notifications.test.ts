@@ -27,6 +27,7 @@ test('a notification opens only known screens', () => {
   assert.equal(routeForNotification({ url: '/budgets' }), '/budgets');
   assert.equal(routeForNotification({ url: '/recurring' }), '/recurring');
   assert.equal(routeForNotification({ url: '/settle' }), '/settle');
+  assert.equal(routeForNotification({ url: '/connected-ai' }), '/connected-ai');
   assert.equal(routeForNotification({ url: '/review?x=1' }), '/review');
 });
 

@@ -12,6 +12,7 @@ const ALLOWED: RegExp[] = [
   /^\/budgets$/,
   /^\/recurring$/,
   /^\/settle$/,
+  /^\/connected-ai$/,
 ];
 
 /** A path the app is willing to open from a notification. Anything else is ignored. */

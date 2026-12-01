@@ -25,6 +25,7 @@ export const NOTIFY_TYPES = [
   'trial_ending',
   'billing_issue',
   'transaction_alert',
+  'ai_connected',
 ] as const;
 export type NotifyType = (typeof NOTIFY_TYPES)[number];
 
@@ -90,7 +91,8 @@ export const CHOOSE_DAYS = 7;
 const ASK_WINDOW_MS = 10 * 60 * 1000;
 const DAY_MS = 86_400_000;
 
-const ALWAYS_ON = new Set<NotifyType>(['reconnect', 'pending_expiration', 'transaction_alert']);
+// ai_connected is a security notice (a new AI can read the account), so it is not a preference.
+const ALWAYS_ON = new Set<NotifyType>(['reconnect', 'pending_expiration', 'transaction_alert', 'ai_connected']);
 
 export function prefsFrom(row: Partial<Prefs> | null | undefined): Prefs {
   if (!row) return { ...DEFAULT_PREFS };
