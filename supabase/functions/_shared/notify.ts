@@ -26,6 +26,7 @@ export const NOTIFY_TYPES = [
   'billing_issue',
   'transaction_alert',
   'ai_connected',
+  'ai_herd_notice',
 ] as const;
 export type NotifyType = (typeof NOTIFY_TYPES)[number];
 
@@ -92,7 +93,8 @@ const ASK_WINDOW_MS = 10 * 60 * 1000;
 const DAY_MS = 86_400_000;
 
 // ai_connected is a security notice (a new AI can read the account), so it is not a preference.
-const ALWAYS_ON = new Set<NotifyType>(['reconnect', 'pending_expiration', 'transaction_alert', 'ai_connected']);
+// ai_herd_notice is the one-time privacy heads-up that a herd mate's AI can read shared accounts.
+const ALWAYS_ON = new Set<NotifyType>(['reconnect', 'pending_expiration', 'transaction_alert', 'ai_connected', 'ai_herd_notice']);
 
 export function prefsFrom(row: Partial<Prefs> | null | undefined): Prefs {
   if (!row) return { ...DEFAULT_PREFS };

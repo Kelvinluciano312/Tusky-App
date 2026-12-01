@@ -82,3 +82,31 @@ export function connectGuides(): ConnectGuide[] {
     { app: 'Claude Code, Gemini CLI and other MCP apps', steps: ['Add a remote (HTTP) MCP server with the Tusky URL.', 'Your browser opens to sign in to Tusky.'] },
   ];
 }
+
+/** A herd mate whose live AI apps can read what the herd shares (from herd_ai_access). */
+export type HerdAiAccess = {
+  member_name: string;
+  apps: string[];
+  first_connected_at: string;
+  last_used_at: string | null;
+};
+
+/** "Claude", "Claude and ChatGPT", "Claude, ChatGPT and Grok". */
+export function appsLabel(apps: string[]): string {
+  const list = [...new Set(apps.filter((a) => a && a.trim()))];
+  if (list.length === 0) return 'An AI app';
+  if (list.length === 1) return list[0];
+  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+}
+
+/** One line under a herd mate: whether their AIs can see the caller's shared accounts. */
+export function herdAccessLine(sharing: boolean): string {
+  return sharing ? 'Can read the accounts you share with the herd' : "Can't see your accounts (you turned this off)";
+}
+
+/** What one of my own connections can read, given whether I'm in a herd. */
+export function ownScopeLine(inHerd: boolean): string {
+  return inHerd
+    ? 'Can read your accounts and the accounts herd mates share with the herd (not their private ones).'
+    : 'Can read your accounts.';
+}

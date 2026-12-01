@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { AiConnection } from '@/lib/connected-ai';
+import type { AiConnection, HerdAiAccess } from '@/lib/connected-ai';
 import { supabase } from '@/lib/supabase';
 
 export function useAiConnections(userId: string | undefined) {
@@ -55,5 +55,18 @@ export function useSetAiSharing(userId: string | undefined) {
     },
     onError: (_e, _on, ctx) => qc.setQueryData(['ai-sharing', userId], ctx?.prev),
     onSettled: () => qc.invalidateQueries({ queryKey: ['ai-sharing', userId] }),
+  });
+}
+
+/** Herd mates whose live AI apps can read accounts I share: names, apps and dates only. */
+export function useHerdAiAccess(userId: string | undefined, enabled = true) {
+  return useQuery({
+    queryKey: ['herd-ai-access', userId],
+    enabled: !!userId && enabled,
+    queryFn: async (): Promise<HerdAiAccess[]> => {
+      const { data, error } = await supabase.rpc('herd_ai_access');
+      if (error) throw error;
+      return ((data ?? []) as HerdAiAccess[]).map((r) => ({ ...r, apps: r.apps ?? [] }));
+    },
   });
 }
