@@ -6,7 +6,7 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, type Href, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -151,15 +151,19 @@ function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
     return () => clearTimeout(timer);
   }, []);
 
+  // The boot elephant reports when its art has drawn; until then the native splash covers it.
+  const [bootArtReady, setBootArtReady] = useState(false);
+  const onBootArtReady = useCallback(() => setBootArtReady(true), []);
+
   useEffect(() => {
-    if (!fontsLoaded && !bootTimedOut) return;
+    if (!bootTimedOut && !(fontsLoaded && (bootArtReady || showNavigator))) return;
     // Hide as soon as our branded boot UI (or the navigator) can take over.
     // catch: hideAsync can reject if preventAutoHide never resolved; still paint.
     void SplashScreen.hideAsync().catch(() => undefined);
-  }, [fontsLoaded, bootTimedOut, ready]);
+  }, [fontsLoaded, bootTimedOut, ready, bootArtReady, showNavigator]);
 
   if (!showNavigator) {
-    return <BootLoading />;
+    return <BootLoading onArtReady={onBootArtReady} />;
   }
 
   return (
