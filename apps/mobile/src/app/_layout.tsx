@@ -196,6 +196,7 @@ function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
         <Stack.Screen name="plan" options={{ headerShown: true, title: 'Plan' }} />
         <Stack.Screen name="account" options={{ headerShown: true, title: 'Account & privacy' }} />
         <Stack.Screen name="notifications" options={{ headerShown: true, title: 'Notifications' }} />
+        <Stack.Screen name="connected-ai" options={{ headerShown: true, title: 'Connected AI' }} />
         <Stack.Screen name="paywall" options={{ headerShown: true, title: 'Plans', presentation: 'modal' }} />
         {/* Pushed from Home's balance card and the herd screen (11b). */}
         <Stack.Screen name="settle" options={{ headerShown: true, title: 'Settle up' }} />

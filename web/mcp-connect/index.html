@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://mcp.studiosouroboros.com; base-uri 'none'; form-action 'none'">
+  <title>Connect an AI to Tusky</title>
+  <link rel="stylesheet" href="connect.css">
+</head>
+<body>
+  <main class="card" aria-live="polite">
+    <header>
+      <div class="brand">Tusky</div>
+      <h1 id="title">Connect an AI to Tusky</h1>
+    </header>
+
+    <section id="loading"><p>Loading…</p></section>
+
+    <section id="error" hidden>
+      <p id="error-text" class="error"></p>
+      <p class="muted">You can close this window and start again from your AI app.</p>
+    </section>
+
+    <section id="request" hidden>
+      <div class="client">
+        <div>
+          <div class="client-name"><span id="client-name"></span> <span id="verified" class="badge" hidden>Verified</span></div>
+          <div class="muted small">Sends you back to <strong id="redirect-host"></strong></div>
+          <div id="unverified" class="warn small" hidden>Tusky can't confirm who made this app. Only continue if you started this from an app you trust.</div>
+        </div>
+      </div>
+      <p>wants to <strong>read</strong> your Tusky data:</p>
+      <ul class="scopes" id="scopes"></ul>
+      <ul class="facts small">
+        <li>It can't move money, change anything, or see your bank passwords.</li>
+        <li>It sees your herd's shared accounts unless a member turned AI sharing off. Private accounts stay private.</li>
+        <li>You can disconnect it any time in the Tusky app: Settings → Connected AI.</li>
+      </ul>
+
+      <form id="signin" autocomplete="on" novalidate>
+        <h2>Sign in to Tusky to continue</h2>
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <p id="signin-error" class="error small" hidden></p>
+        <div class="row">
+          <button type="button" id="deny" class="secondary">Cancel</button>
+          <button type="submit" id="signin-btn">Sign in</button>
+        </div>
+      </form>
+
+      <form id="code" hidden novalidate>
+        <h2>Enter your sign-in code</h2>
+        <p class="muted small">Two-step sign-in is on. We emailed a code to <strong id="code-email"></strong>.</p>
+        <label>Code <input id="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
+        <p id="code-error" class="error small" hidden></p>
+        <div class="row">
+          <button type="button" id="deny2" class="secondary">Cancel</button>
+          <button type="submit" id="code-btn">Verify</button>
+        </div>
+      </form>
+
+      <div id="confirm" hidden>
+        <p class="muted small">Signed in as <strong id="who"></strong>.</p>
+        <p id="confirm-error" class="error small" hidden></p>
+        <div class="row">
+          <button type="button" id="deny3" class="secondary">Deny</button>
+          <button type="button" id="approve">Allow read access</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="done" hidden>
+      <p id="done-text"></p>
+    </section>
+
+    <footer class="muted small">
+      <a href="https://studiosouroboros.com/tusky/privacy" target="_blank" rel="noopener">Privacy</a> ·
+      <a href="https://studiosouroboros.com/tusky/terms" target="_blank" rel="noopener">Terms</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2/dist/umd/supabase.js"
+          integrity="sha384-yifgV8iFWyp5cgu+V1G1rtlEHpEErPlL5fTrkUELIsWq0CIVDON2WP/NlXVJT3vO"
+          crossorigin="anonymous"></script>
+  <script src="connect.js"></script>
+</body>
+</html>

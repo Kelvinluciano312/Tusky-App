@@ -432,6 +432,13 @@ verify_jwt = false
 [functions.mcp-finance]
 verify_jwt = false
 
+# Official Tusky AI connector (#87): OAuth AS + MCP endpoint check their own opaque tokens.
+[functions.tusky-oauth]
+verify_jwt = false
+
+[functions.tusky-mcp]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
