@@ -28,11 +28,12 @@ test('a notification opens only known screens', () => {
   assert.equal(routeForNotification({ url: '/recurring' }), '/recurring');
   assert.equal(routeForNotification({ url: '/settle' }), '/settle');
   assert.equal(routeForNotification({ url: '/connected-ai' }), '/connected-ai');
+  assert.equal(routeForNotification({ url: '/account' }), '/account');
   assert.equal(routeForNotification({ url: '/review?x=1' }), '/review');
 });
 
 test('a notification cannot open an arbitrary path', () => {
-  assert.equal(routeForNotification({ url: '/account' }), null);
+  assert.equal(routeForNotification({ url: '/admin' }), null);
   assert.equal(routeForNotification({ url: 'https://example.com' }), null);
   assert.equal(routeForNotification({ url: '/transaction/not-an-id' }), null);
   assert.equal(routeForNotification(null), null);
