@@ -3,6 +3,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import type { FirstRunState } from '@/lib/first-run';
 import { readFunctionError } from '@/lib/functions';
 import type { MerchantRule, MerchantRules } from '@/lib/merchants';
+import { passwordChangeMessage } from '@/lib/password-change';
 import { herdPayer, type PlanDetail, type PlanLimits } from '@/lib/paywall';
 import type { PresetLine } from '@/lib/presets';
 import { orderQueue, reviewQueueFilter } from '@/lib/review';
@@ -1582,6 +1583,27 @@ export function useSetAccountPrivate() {
  * Delete my account (Phase 14d). The server removes every bank at Plaid first;
  * if one fails, nothing is deleted and trying again finishes the job.
  */
+/**
+ * Change the password from Settings (issue #98). The server checks the current
+ * password, limits wrong guesses, refuses breached passwords, and signs out every
+ * other device; this session stays signed in.
+ */
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: async (input: { current: string; next: string }): Promise<{ signedOutOthers: boolean }> => {
+      const { data, error } = await supabase.functions.invoke('change-password', {
+        body: { current_password: input.current, new_password: input.next },
+      });
+      if (!error) return { signedOutOthers: (data as { signed_out_others?: boolean } | null)?.signed_out_others !== false };
+      const { status, message, body } = await readFunctionError(error);
+      if (status === 401) throw new Error(passwordChangeMessage('session_expired'));
+      // readFunctionError already reworded the two-step case into a sentence.
+      if (message && !/^[a-z_]+$/.test(message)) throw new Error(message);
+      throw new Error(passwordChangeMessage(message, body));
+    },
+  });
+}
+
 export function useDeleteAccount() {
   return useMutation({
     // The server checks the password before it touches anything (Phase 16d).

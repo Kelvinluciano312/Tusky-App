@@ -16,7 +16,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { openLink } from '@/lib/links';
 import { releasePushToken } from '@/lib/push';
 import { deleteWarning } from '@/lib/paywall';
-import { useDeleteAccount, usePlan } from '@/lib/queries';
+import { PASSWORD_CHANGED_BODY, PASSWORD_CHANGED_BODY_PARTIAL, PASSWORD_CHANGED_TITLE } from '@/lib/password-change';
+import { useChangePassword, useDeleteAccount, usePlan } from '@/lib/queries';
 import { useSession } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
@@ -33,9 +34,8 @@ export default function AccountScreen() {
   const email = session?.user.email ?? '';
   const { data: plan } = usePlan(session?.user.id);
   const deleteAccount = useDeleteAccount();
+  const changePassword = useChangePassword();
   const [changing, setChanging] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
 
   const signOut = async () => {
@@ -45,18 +45,17 @@ export default function AccountScreen() {
     queryClient.clear();
   };
 
-  const savePassword = async (password: string) => {
-    setSaving(true);
-    setPasswordError(null);
-    const { error } = await supabase.auth.updateUser({ password });
-    setSaving(false);
-    if (error) {
-      setPasswordError(error.message);
-      return;
-    }
-    setChanging(false);
-    dialog.alert('Password changed', 'Use the new one next time you sign in.');
-  };
+  // The server checks the current password and signs out every other device (issue #98).
+  const savePassword = (current: string, next: string) =>
+    changePassword.mutate(
+      { current, next },
+      {
+        onSuccess: ({ signedOutOthers }) => {
+          setChanging(false);
+          dialog.alert(PASSWORD_CHANGED_TITLE, signedOutOthers ? PASSWORD_CHANGED_BODY : PASSWORD_CHANGED_BODY_PARTIAL);
+        },
+      },
+    );
 
   const warning = plan ? deleteWarning(plan, new Date()) : null;
 
@@ -81,7 +80,7 @@ export default function AccountScreen() {
         </AppText>
         <AppText tone="dim">{email}</AppText>
         <Row icon={<KeyRound size={20} color={colors.brand} strokeWidth={1.75} />} label="Change password" onPress={() => {
-          setPasswordError(null);
+          changePassword.reset();
           setChanging(true);
         }} />
         <TwoFactorSwitch />
@@ -137,9 +136,9 @@ export default function AccountScreen() {
         key={String(changing)}
         visible={changing}
         email={email}
-        isSaving={saving}
-        error={passwordError}
-        onSave={(pw) => void savePassword(pw)}
+        isSaving={changePassword.isPending}
+        error={changePassword.error?.message ?? null}
+        onSave={savePassword}
         onClose={() => setChanging(false)}
       />
     </ScrollView>
