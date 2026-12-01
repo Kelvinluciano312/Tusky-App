@@ -72,14 +72,48 @@ export function usageLabel(calls: number): string {
 
 export type ConnectGuide = { app: string; steps: string[] };
 
-/** How to connect each app (as of late 2026). Keep short; the URL is shown once above. */
+/**
+ * How to connect each app (checked against each provider's help pages, Dec 1, 2026).
+ * Keep short; the URL is shown once above. Tusky registers clients automatically
+ * (dynamic client registration), so no client ID or secret is ever needed.
+ */
 export function connectGuides(): ConnectGuide[] {
   return [
-    { app: 'Claude', steps: ['Settings → Connectors → Add custom connector.', 'Paste the Tusky URL, then Connect and sign in to Tusky.'] },
-    { app: 'ChatGPT', steps: ['Settings → Apps & Connectors → Advanced → turn on Developer mode.', 'Create a connector, paste the Tusky URL, choose OAuth, then sign in to Tusky.'] },
-    { app: 'Grok', steps: ['grok.com → Connectors → Add → Custom.', 'Paste the Tusky URL, then sign in to Tusky.'] },
-    { app: 'Gemini', steps: ['Gemini → Settings → Connected apps → Add custom app.', 'Paste the Tusky URL, then sign in to Tusky.'] },
-    { app: 'Claude Code, Gemini CLI and other MCP apps', steps: ['Add a remote (HTTP) MCP server with the Tusky URL.', 'Your browser opens to sign in to Tusky.'] },
+    {
+      app: 'Claude',
+      steps: [
+        'On claude.ai: Customize → Connectors → Add → Add custom connector.',
+        'Name it Tusky, paste the Tusky URL, then Continue.',
+        'Keep OAuth sign-in. If asked about the OAuth client, choose Register automatically. Click Add, then Connect and sign in to Tusky.',
+      ],
+    },
+    {
+      app: 'ChatGPT',
+      steps: [
+        'On chatgpt.com (web only): Plugins → Add → Add custom MCP server.',
+        'Name it Tusky, paste the Tusky URL as the Server URL and choose OAuth.',
+        'Tick "I understand and want to continue", then Create as a plugin. Sign in to Tusky and install the plugin.',
+      ],
+    },
+    {
+      app: 'Grok',
+      steps: [
+        'Go to grok.com/connectors → New Connector → Custom.',
+        'Paste the Tusky URL (leave client ID and secret empty), then add it and sign in to Tusky.',
+      ],
+    },
+    {
+      app: 'Gemini',
+      steps: [
+        'On gemini.google.com (web only): Settings → Connected Apps (or Personal Intelligence → Connected Apps).',
+        'Under Custom apps, choose Add a custom app, paste the Tusky URL, then Next and sign in to Tusky.',
+        'Needs a personal Google account in the US with History on. Type @Tusky in a chat to use it.',
+      ],
+    },
+    {
+      app: 'Claude Code and other MCP apps',
+      steps: ['Add a remote (HTTP) MCP server with the Tusky URL.', 'Your browser opens to sign in to Tusky.'],
+    },
   ];
 }
 
