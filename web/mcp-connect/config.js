@@ -2,6 +2,6 @@
 // Prod: served by Dev Guy's Worker at https://mcp.studiosouroboros.com/connect.
 window.TUSKY_CONNECT = {
   supabaseUrl: 'https://awiwcgrisyzimzxgddxu.supabase.co',
-  publishableKey: 'REPLACE_WITH_PROD_PUBLISHABLE_KEY',
+  publishableKey: 'sb_publishable_GIjygXGBrN_Ql6IjliqpGw_lx1--SbC',
   oauthBase: 'https://mcp.studiosouroboros.com/oauth',
 };
