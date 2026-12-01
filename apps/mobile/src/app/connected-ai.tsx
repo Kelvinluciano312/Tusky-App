@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Bot, Share2 } from 'lucide-react-native';
+import { Bot, Share2, Users } from 'lucide-react-native';
 import { RefreshControl, ScrollView, Share, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,22 +12,32 @@ import { useTheme } from '@/hooks/use-theme';
 import {
   accessLabel,
   type AiConnection,
+  appsLabel,
   connectGuides,
   daysUntilRevoke,
+  herdAccessLine,
   mcpUrlFor,
+  ownScopeLine,
   planIncludesAi,
   relativeTime,
   shortDate,
   usageLabel,
 } from '@/lib/connected-ai';
-import { useAiConnections, useAiSharing, useRevokeAiConnection, useSetAiSharing } from '@/lib/connected-ai-queries';
+import {
+  useAiConnections,
+  useAiSharing,
+  useHerdAiAccess,
+  useRevokeAiConnection,
+  useSetAiSharing,
+} from '@/lib/connected-ai-queries';
 import { useHerd, usePlan } from '@/lib/queries';
 import { useSession } from '@/lib/session';
 import { supabaseUrl } from '@/lib/supabase';
 
 /**
- * Settings → Connected AI (issue #87): which AI apps can read Tusky, how to
- * add one, and whether herd mates' AIs may see the accounts I share.
+ * Settings → Connected AI (issue #87): what's connected where. My own AI apps
+ * (and what they can read), herd mates' AI apps that can read what I share
+ * with the herd (with my opt-out right there), and how to add one.
  */
 export default function ConnectedAiScreen() {
   const colors = useTheme();
@@ -43,7 +53,13 @@ export default function ConnectedAiScreen() {
   const url = mcpUrlFor(supabaseUrl);
   const entitled = planIncludesAi(plan?.plan);
   const inHerd = (herd?.members.length ?? 0) > 1;
+  const herdAccess = useHerdAiAccess(userId, inHerd);
+  const herdAi = herdAccess.data ?? [];
   const now = new Date();
+  const onRefresh = () => {
+    void refetch();
+    if (inHerd) void herdAccess.refetch();
+  };
 
   const confirmRevoke = (c: AiConnection) =>
     dialog.alert(`Disconnect ${c.display_name}?`, 'It loses access to your Tusky data right away. You can connect it again later.', [
@@ -73,7 +89,7 @@ export default function ConnectedAiScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.bg }}
-      refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+      refreshControl={<RefreshControl refreshing={isRefetching || herdAccess.isRefetching} onRefresh={onRefresh} />}
       contentContainerStyle={{ ...Layout.column, padding: Spacing.md, gap: Spacing.md, paddingBottom: insets.bottom + Spacing.xl }}>
       <AppText variant="caption" tone="dim">
         Ask Claude, ChatGPT, Grok or Gemini about your money. Connected AIs can read your accounts, balances, transactions,
@@ -94,7 +110,10 @@ export default function ConnectedAiScreen() {
 
       <Card style={{ gap: Spacing.sm }}>
         <AppText variant="section" tone="dim">
-          Connected
+          Your AI apps
+        </AppText>
+        <AppText variant="caption" tone="dim">
+          {ownScopeLine(inHerd)}
         </AppText>
         {isLoading ? (
           <AppText variant="caption" tone="dim">
@@ -133,15 +152,57 @@ export default function ConnectedAiScreen() {
 
       {inHerd ? (
         <Card style={{ gap: Spacing.sm }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
+          <AppText variant="section" tone="dim">
+            Herd AI access
+          </AppText>
+          <AppText variant="caption" tone="dim">
+            Herd mates&apos; AI apps that can read the accounts you share with the herd. Your private accounts are never
+            included.
+          </AppText>
+          {herdAccess.isLoading ? (
+            <AppText variant="caption" tone="dim">
+              Loading…
+            </AppText>
+          ) : herdAccess.isError ? (
+            <AppText variant="caption" tone="dim">
+              Couldn&apos;t load your herd&apos;s AI apps. Pull to refresh.
+            </AppText>
+          ) : herdAi.length === 0 ? (
+            <AppText variant="caption" tone="dim">
+              No herd mates have connected an AI app.
+            </AppText>
+          ) : (
+            herdAi.map((h, i) => (
+              <View key={`${h.member_name}-${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingVertical: Spacing.xs }}>
+                <Users size={20} color={colors.brand} strokeWidth={1.75} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="label">
+                    {h.member_name}: {appsLabel(h.apps)}
+                  </AppText>
+                  <AppText variant="caption" tone="dim">
+                    Connected {shortDate(h.first_connected_at)} · Last used {relativeTime(h.last_used_at, now).toLowerCase()}
+                  </AppText>
+                  <AppText variant="caption" tone="dim">
+                    {herdAccessLine(sharing)}
+                  </AppText>
+                </View>
+              </View>
+            ))
+          )}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, paddingTop: Spacing.xs }}>
             <View style={{ flex: 1 }}>
               <AppText variant="label">Let herd mates&apos; AIs see my shared accounts</AppText>
               <AppText variant="caption" tone="dim">
                 When on, an AI a herd mate connects can read the accounts you share with the herd, just like they can in Tusky.
-                Your private accounts are never included.
+                Turning it off keeps your accounts out of every herd mate&apos;s AI.
               </AppText>
             </View>
-            <Switch value={sharing} onValueChange={onSharing} disabled={setSharing.isPending} />
+            <Switch
+              value={sharing}
+              onValueChange={onSharing}
+              disabled={setSharing.isPending}
+              accessibilityLabel="Let herd mates' AIs see my shared accounts"
+            />
           </View>
         </Card>
       ) : null}

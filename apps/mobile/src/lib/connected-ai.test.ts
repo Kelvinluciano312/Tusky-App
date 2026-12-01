@@ -4,6 +4,9 @@ import { test } from 'node:test';
 
 import {
   accessLabel,
+  appsLabel,
+  herdAccessLine,
+  ownScopeLine,
   connectGuides,
   daysUntilRevoke,
   mcpUrlFor,
@@ -56,4 +59,22 @@ test('every guide covers one of the four apps or generic MCP clients', () => {
   const apps = connectGuides().map((g) => g.app);
   for (const name of ['Claude', 'ChatGPT', 'Grok', 'Gemini']) assert.ok(apps.includes(name), name);
   assert.ok(connectGuides().every((g) => g.steps.length > 0));
+});
+
+test('appsLabel joins app names and drops blanks and repeats', () => {
+  assert.equal(appsLabel([]), 'An AI app');
+  assert.equal(appsLabel(['Claude']), 'Claude');
+  assert.equal(appsLabel(['Claude', 'ChatGPT']), 'Claude and ChatGPT');
+  assert.equal(appsLabel(['Claude', ' ', 'ChatGPT', 'Grok', 'Claude']), 'Claude, ChatGPT and Grok');
+});
+
+test('herdAccessLine follows my sharing switch', () => {
+  assert.match(herdAccessLine(true), /accounts you share with the herd/);
+  assert.match(herdAccessLine(false), /Can't see your accounts/);
+});
+
+test('ownScopeLine mentions herd sharing only in a herd', () => {
+  assert.equal(ownScopeLine(false), 'Can read your accounts.');
+  assert.match(ownScopeLine(true), /herd mates share/);
+  assert.match(ownScopeLine(true), /not their private ones/);
 });

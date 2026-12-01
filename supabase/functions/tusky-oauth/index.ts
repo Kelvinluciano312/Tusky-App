@@ -38,6 +38,7 @@ import {
   resolveConfig,
   type TokenRow,
 } from '../_shared/mcp-oauth.ts';
+import { type HerdNoticeClaim, herdNoticeOutbound } from '../_shared/mcp-herd-notice.ts';
 import { deliver } from '../_shared/push-send.ts';
 
 const CORS = {
@@ -200,6 +201,18 @@ async function notifyConnected(admin: SupabaseClient, conn: ConnectionRow): Prom
   }], new Date());
 }
 
+/**
+ * One-time heads-up to herd mates: the first time a member's AI can read what
+ * the herd shares, each other member hears it once per herd. The DB claim
+ * (claim_herd_ai_notices) is what makes it once; the dedupe key is a backstop.
+ */
+async function notifyHerd(admin: SupabaseClient, conn: ConnectionRow): Promise<void> {
+  const { data, error } = await admin.rpc('claim_herd_ai_notices', { p_user: conn.user_id });
+  if (error) throw error;
+  const pushes = herdNoticeOutbound((data ?? []) as HerdNoticeClaim[], conn.user_id);
+  if (pushes.length) await deliver(admin, pushes, new Date());
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const url = new URL(req.url);
@@ -254,6 +267,7 @@ Deno.serve(async (req) => {
       const result = await handleApprove(input, user.id, store, cfg, { entitlement: (id) => entitlementOf(admin, id) }, now);
       if (result.newConnection) {
         await notifyConnected(admin, result.newConnection).catch((err) => console.error('ai_connected push failed', loggable(err)));
+        await notifyHerd(admin, result.newConnection).catch((err) => console.error('ai_herd_notice failed', loggable(err)));
       }
       const { newConnection: _ignored, ...http } = result;
       return respond(http);
