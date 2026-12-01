@@ -55,10 +55,22 @@ test('relativeTime and usageLabel', () => {
   assert.equal(usageLabel(12), '12 requests in the last 30 days');
 });
 
-test('every guide covers one of the four apps or generic MCP clients', () => {
-  const apps = connectGuides().map((g) => g.app);
+test('connectGuides covers Claude, ChatGPT, Grok and Gemini with current steps', () => {
+  const guides = connectGuides();
+  const apps = guides.map((g) => g.app);
   for (const name of ['Claude', 'ChatGPT', 'Grok', 'Gemini']) assert.ok(apps.includes(name), name);
-  assert.ok(connectGuides().every((g) => g.steps.length > 0));
+  assert.ok(guides.every((g) => g.steps.length > 0 && g.steps.every((s) => s.trim().length > 0)));
+  const text = (app: string) => guides.find((g) => g.app === app)!.steps.join(' ');
+  assert.match(text('Claude'), /Customize → Connectors → Add → Add custom connector/);
+  assert.match(text('Claude'), /Register automatically/);
+  assert.match(text('ChatGPT'), /Plugins → Add → Add custom MCP server/);
+  assert.match(text('ChatGPT'), /OAuth/);
+  assert.doesNotMatch(text('ChatGPT'), /Developer mode/i);
+  assert.match(text('Grok'), /grok\.com\/connectors → New Connector → Custom/);
+  assert.match(text('Gemini'), /Connected Apps/);
+  assert.match(text('Gemini'), /Add a custom app/);
+  // Every app-specific guide points at the Tusky URL shown above it.
+  for (const name of ['Claude', 'ChatGPT', 'Grok', 'Gemini']) assert.match(text(name), /Tusky URL/, name);
 });
 
 test('appsLabel joins app names and drops blanks and repeats', () => {
