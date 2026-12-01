@@ -151,6 +151,8 @@ Deno.test('metadata advertises S256, none auth, read scope only, iss parameter',
   const prm = protectedResourceMetadata(CFG);
   assertEquals(prm.resource, CFG.resource);
   assertEquals(prm.authorization_servers, [CFG.issuer]);
+  assertEquals(as.logo_uri, 'https://mcp.studiosouroboros.com/icon-512.png');
+  assertEquals(prm.logo_uri, 'https://mcp.studiosouroboros.com/icon-512.png');
 });
 
 Deno.test('scopes: write is reserved, not grantable yet', () => {

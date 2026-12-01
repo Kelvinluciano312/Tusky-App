@@ -18,6 +18,8 @@
  * accepted by `tusky-mcp` and nothing else.
  */
 
+import { TUSKY_LOGO_URI } from './mcp-branding.ts';
+
 // ─── Scopes ────────────────────────────────────────────────────────────────
 
 /** Every scope the schema knows. tusky.write is reserved for later edit tools. */
@@ -404,6 +406,7 @@ export function authorizationServerMetadata(cfg: OAuthConfig): Record<string, un
     scopes_supported: [...GRANTABLE_SCOPES],
     authorization_response_iss_parameter_supported: true,
     service_documentation: 'https://studiosouroboros.com/tusky',
+    logo_uri: TUSKY_LOGO_URI,
   };
 }
 
@@ -415,6 +418,7 @@ export function protectedResourceMetadata(cfg: OAuthConfig): Record<string, unkn
     bearer_methods_supported: ['header'],
     resource_name: 'Tusky',
     resource_documentation: 'https://studiosouroboros.com/tusky',
+    logo_uri: TUSKY_LOGO_URI,
   };
 }
 

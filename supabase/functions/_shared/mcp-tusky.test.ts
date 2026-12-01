@@ -381,3 +381,19 @@ Deno.test('search/fetch return ChatGPT-shaped results', async () => {
   const nope = await call(store, 'fetch', { id: `account:${A_MATE_PRIVATE}` });
   assert(nope.isError);
 });
+
+Deno.test('branding: serverInfo and tools carry Tusky icons', async () => {
+  const { store } = fixture();
+  const init = await rpc(store, { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
+  type Icon = { src: string; mimeType?: string; sizes?: string[] };
+  const info = (init.body as { result: { serverInfo: { title: string; icons: Icon[] } } }).result.serverInfo;
+  assertEquals(info.title, 'Tusky');
+  assert(info.icons.length >= 2);
+  // First icon is a self-contained PNG so clients render it without fetching anything.
+  assertMatch(info.icons[0].src, /^data:image\/png;base64,iVBORw0KGgo/);
+  assert(info.icons.every((i) => i.mimeType && i.sizes?.length && /^(data:|https:\/\/mcp\.studiosouroboros\.com\/)/.test(i.src)));
+  assert(info.icons.some((i) => i.src.endsWith('/icon-512.png') && i.sizes?.[0] === '512x512'));
+  const r = await rpc(store, { jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  const tools = (r.body as { result: { tools: { icons: Icon[] }[] } }).result.tools;
+  assert(tools.every((t) => t.icons?.[0]?.src === 'https://mcp.studiosouroboros.com/icon-192.png'));
+});

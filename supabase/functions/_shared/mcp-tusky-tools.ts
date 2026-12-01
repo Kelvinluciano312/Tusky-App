@@ -16,6 +16,7 @@
  * Amount sign (Tusky convention): positive = money in, negative = money out.
  */
 
+import { toolIcons } from './mcp-branding.ts';
 import {
   type AccountRow,
   type BudgetRow,
@@ -1181,5 +1182,6 @@ export function toolListing(t: ToolSpec): Record<string, unknown> {
     inputSchema: t.inputSchema,
     ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
     annotations: { title: t.title, ...t.annotations },
+    icons: toolIcons(),
   };
 }

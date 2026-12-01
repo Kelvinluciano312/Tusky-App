@@ -8,6 +8,7 @@
  * Protocol versions 2025-11-25, 2025-06-18 and 2025-03-26 are negotiated.
  */
 
+import { serverIcons } from './mcp-branding.ts';
 import {
   filterVisibleAccounts,
   type HerdMemberRow,
@@ -251,7 +252,13 @@ async function handleMessage(
         result: {
           protocolVersion: negotiateVersion(params.protocolVersion),
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'tusky', title: 'Tusky', version: '1.0.0', websiteUrl: 'https://studiosouroboros.com/tusky' },
+          serverInfo: {
+            name: 'tusky',
+            title: 'Tusky',
+            version: '1.0.0',
+            websiteUrl: 'https://studiosouroboros.com/tusky',
+            icons: serverIcons(),
+          },
           instructions: SERVER_INSTRUCTIONS,
         },
       };
