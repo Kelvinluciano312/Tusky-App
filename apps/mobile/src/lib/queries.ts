@@ -1,9 +1,9 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import type { IdentityLike } from '@/lib/apple';
 import type { FirstRunState } from '@/lib/first-run';
 import { readFunctionError } from '@/lib/functions';
 import type { MerchantRule, MerchantRules } from '@/lib/merchants';
+import { passwordChangeMessage } from '@/lib/password-change';
 import { herdPayer, type PlanDetail, type PlanLimits } from '@/lib/paywall';
 import type { PresetLine } from '@/lib/presets';
 import { orderQueue, reviewQueueFilter } from '@/lib/review';
@@ -220,6 +220,8 @@ export type Transaction = {
   account_id: string;
   name: string;
   merchant_name: string | null;
+  /** Plaid's stable merchant id when known; preferred key for transaction alerts. */
+  merchant_entity_id: string | null;
   /** normalizeMerchant(merchant_name ?? name), generated in SQL; '' for a name with no letters. Merchant rules key on it. */
   merchant_key: string | null;
   logo_url: string | null;
@@ -258,7 +260,7 @@ const PAGE_SIZE = 50;
 type PageCursor = { date: string; id: string } | null;
 
 const TRANSACTION_COLUMNS =
-  'id, account_id, name, merchant_name, merchant_key, logo_url, amount, iso_currency_code, date, pending, category_id, category_is_manual, category_source, notes, paid_by, paid_by_is_manual, split, reviewed_at, review_assignee, answered_by, review_priority, split_suggested';
+  'id, account_id, name, merchant_name, merchant_entity_id, merchant_key, logo_url, amount, iso_currency_code, date, pending, category_id, category_is_manual, category_source, notes, paid_by, paid_by_is_manual, split, reviewed_at, review_assignee, answered_by, review_priority, split_suggested';
 
 /**
  * Keyset pagination on (date, id), NOT offset. Sync inserts rows while the user
@@ -1034,22 +1036,6 @@ export function useProfile(userId: string | undefined) {
   });
 }
 
-/**
- * The sign-in methods linked to this account (Phase 17): "email", "apple", or both.
- * Read from Supabase Auth, so it covers an Apple account that never set a password.
- */
-export function useIdentities(userId: string | undefined) {
-  return useQuery({
-    queryKey: ['identities', userId],
-    enabled: !!userId,
-    queryFn: async (): Promise<IdentityLike[]> => {
-      const { data, error } = await supabase.auth.getUserIdentities();
-      if (error) throw error;
-      return data.identities.map((i) => ({ provider: i.provider, identity_data: i.identity_data ?? null }));
-    },
-  });
-}
-
 /** The signed-in user's plan (Phase 14): my_plan() plus their own row (window, status, store, plan, expiry). */
 export function usePlan(userId: string | undefined) {
   return useQuery({
@@ -1597,19 +1583,35 @@ export function useSetAccountPrivate() {
  * Delete my account (Phase 14d). The server removes every bank at Plaid first;
  * if one fails, nothing is deleted and trying again finishes the job.
  */
-export type DeleteAccountProof =
-  | { password: string }
-  | { apple: { identity_token: string; authorization_code: string } };
+/**
+ * Change the password from Settings (issue #98). The server checks the current
+ * password, limits wrong guesses, refuses breached passwords, and signs out every
+ * other device; this session stays signed in.
+ */
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: async (input: { current: string; next: string }): Promise<{ signedOutOthers: boolean }> => {
+      const { data, error } = await supabase.functions.invoke('change-password', {
+        body: { current_password: input.current, new_password: input.next },
+      });
+      if (!error) return { signedOutOthers: (data as { signed_out_others?: boolean } | null)?.signed_out_others !== false };
+      const { status, message, body } = await readFunctionError(error);
+      if (status === 401) throw new Error(passwordChangeMessage('session_expired'));
+      // readFunctionError already reworded the two-step case into a sentence.
+      if (message && !/^[a-z_]+$/.test(message)) throw new Error(message);
+      throw new Error(passwordChangeMessage(message, body));
+    },
+  });
+}
 
 export function useDeleteAccount() {
   return useMutation({
-    // The server checks the proof before it touches anything (Phase 16d): a password, or a fresh Apple sign-in (Phase 17).
-    mutationFn: async (proof: DeleteAccountProof) => {
-      const { error } = await supabase.functions.invoke('delete-account', { body: proof });
+    // The server checks the password before it touches anything (Phase 16d).
+    mutationFn: async (password: string) => {
+      const { error } = await supabase.functions.invoke('delete-account', { body: { password } });
       if (!error) return;
       const { message } = await readFunctionError(error);
       if (message === 'wrong_password') throw new Error('That password is not right. Nothing was deleted.');
-      if (message === 'apple_unverified') throw new Error("Apple could not confirm it's you. Nothing was deleted.");
       if (message === 'plaid_failed') {
         throw new Error('A bank could not be disconnected at Plaid, so nothing was deleted. Try again in a few minutes.');
       }

@@ -1,11 +1,12 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { Image, KeyboardAvoidingView, Pressable, ScrollView, View } from 'react-native';
+import { Image, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppleSignIn } from '@/components/apple-sign-in';
 import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
+import { KeyboardScreen } from '@/components/ui/keyboard-screen';
 import { TextField } from '@/components/ui/text-field';
 import { Layout, Spacing, Type } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -32,9 +33,7 @@ export default function SignInScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: colors.bg }}
-      behavior="padding">
+    <KeyboardScreen style={{ backgroundColor: colors.bg }}>
       <ScrollView
         contentContainerStyle={{
           ...Layout.column,
@@ -75,6 +74,11 @@ export default function SignInScreen() {
             autoComplete="current-password"
             placeholder="Your password"
           />
+          <Link href={{ pathname: '/forgot-password', params: { email: email.trim() } }} style={{ alignSelf: 'flex-end' }}>
+            <AppText tone="brand" variant="label">
+              Forgot password?
+            </AppText>
+          </Link>
 
           {error && (
             <AppText variant="caption" tone="negative">
@@ -118,6 +122,6 @@ export default function SignInScreen() {
           </Pressable>
         ) : null}
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardScreen>
   );
 }

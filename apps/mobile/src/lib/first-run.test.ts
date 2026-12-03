@@ -34,11 +34,23 @@ test('an unknown state opens the app', () => {
   assert.equal(gateFor(null, V), 'app');
 });
 
+test('a password recovery session is set before two-step, terms, or the app', () => {
+  assert.equal(gateFor(null, V, true), 'recovery');
+  assert.equal(
+    gateFor({ termsVersion: V, onboarded: true, twoFactor: true, secondStepDone: false }, V, true),
+    'recovery',
+  );
+  assert.equal(gateFor({ termsVersion: V, onboarded: true }, V, false), 'app');
+});
+
 test('steps walk forward and back, and say where you are', () => {
   assert.equal(nextStep('welcome'), 'name');
-  assert.equal(nextStep('plans'), null);
+  assert.equal(nextStep('plans'), 'notifications');
+  assert.equal(nextStep('notifications'), null);
   assert.equal(previousStep('welcome'), null);
   assert.equal(previousStep('name'), 'welcome');
-  assert.equal(stepLabel('welcome'), 'Step 1 of 6');
-  assert.equal(stepLabel('plans'), 'Step 6 of 6');
+  assert.equal(previousStep('notifications'), 'plans');
+  assert.equal(stepLabel('welcome'), 'Step 1 of 7');
+  assert.equal(stepLabel('plans'), 'Step 6 of 7');
+  assert.equal(stepLabel('notifications'), 'Step 7 of 7');
 });

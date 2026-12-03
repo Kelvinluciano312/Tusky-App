@@ -37,6 +37,9 @@ export const backend: Backend = pickBackend({ stored: readStoredBackend(), isDev
 
 const target = backend === 'real' ? real : sandbox;
 
+/** This launch's project URL (public). Used for links such as the AI connector URL. */
+export const supabaseUrl = target.url;
+
 /** False until the chosen backend's URL and key are set in apps/mobile/.env */
 export const isSupabaseConfigured = Boolean(target.url && target.key);
 

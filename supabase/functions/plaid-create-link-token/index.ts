@@ -1,11 +1,11 @@
 import { CountryCode, Products } from 'npm:plaid@30';
 
 import { corsHeaders, getAdminClient, getAuthedUser, getPlaidClient, getWebhookUrl, jsonResponse, loggable, requireSecondStep } from '../_shared/lib.ts';
-import { linkPlatformFields } from '../_shared/link-platform.ts';
-import { plaidErrorFields, recordPlaidEvent } from '../_shared/plaid-log.ts';
+import { linkTokenClientConfig } from '../_shared/link-token.ts';
+import { plaidErrorFields, plaidPlatform, recordPlaidEvent } from '../_shared/plaid-log.ts';
 import { canAddBank, historyDays, loadPlan, planLimitBody, type PlanState } from '../_shared/plans.ts';
 
-/** Optional body. With item_id, Link opens in update mode to repair that Item. `platform` is 'ios' or 'android'. */
+/** Optional body. With item_id, Link opens in update mode to repair that Item. platform is ios or android. */
 type LinkTokenBody = { item_id?: string; platform?: string };
 
 Deno.serve(async (req) => {
@@ -65,11 +65,6 @@ Deno.serve(async (req) => {
     if (!canAddBank(plan)) return jsonResponse(planLimitBody(plan), 402);
   }
 
-  const iosRedirectUri = Deno.env.get('PLAID_IOS_REDIRECT_URI') ?? '';
-  if (body.platform === 'ios' && !iosRedirectUri) {
-    console.warn('PLAID_IOS_REDIRECT_URI is not set: OAuth banks cannot link on iOS');
-  }
-
   try {
     const plaid = getPlaidClient();
     const { data } = await plaid.linkTokenCreate({
@@ -89,16 +84,22 @@ Deno.serve(async (req) => {
       language: 'en',
       // New Items register for webhooks at birth; see plaid-webhook.
       webhook: getWebhookUrl(),
-      // Android: the package name, registered as an Allowed Android package name in the Plaid
-      // dashboard. iOS: the universal-link redirect_uri, registered under Allowed redirect URIs.
-      ...linkPlatformFields(body.platform, iosRedirectUri),
+      // Android: package name (also an allowed package in the Plaid dashboard).
+      // iOS: the universal-link redirect. Plaid rejects the two together.
+      ...linkTokenClientConfig(body.platform),
     });
 
     return jsonResponse({ link_token: data.link_token, expiration: data.expiration, update_mode: accessToken !== null });
   } catch (err) {
     console.error('linkTokenCreate failed', loggable(err));
     // body.item_id passed the ownership check above, or is absent.
-    await recordPlaidEvent(admin, { event: 'link_token_failed', user_id: user.id, item_id: body.item_id ?? null, ...plaidErrorFields(err) });
+    await recordPlaidEvent(admin, {
+      event: 'link_token_failed',
+      user_id: user.id,
+      item_id: body.item_id ?? null,
+      platform: plaidPlatform(body.platform),
+      ...plaidErrorFields(err),
+    });
     return jsonResponse({ error: 'Failed to create link token' }, 500);
   }
 });

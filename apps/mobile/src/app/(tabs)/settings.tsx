@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ChevronRight, CreditCard, Landmark, ShieldCheck, Store, Tags, UserRound, Users } from 'lucide-react-native';
+import { Bell, Bot, ChevronRight, CreditCard, Landmark, ShieldCheck, Store, Tags, UserRound, Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { dialog } from '@/components/ui/dialog';
@@ -16,6 +16,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { bankUsage, PLAN_NAMES } from '@/lib/paywall';
 import { useConnectBank } from '@/lib/plaid';
 import { type PlaidItem, useHerd, usePlaidItems, usePlan, useProfile, useSetDisplayName } from '@/lib/queries';
+import { useDevicePush } from '@/lib/device-push';
+import { pushStatusLabel } from '@/lib/push-status';
 import { useSession } from '@/lib/session';
 import { type Backend, backendLabel } from '@/lib/environment';
 import { backend, realConfigured, switchBackend } from '@/lib/supabase';
@@ -31,6 +33,8 @@ export default function SettingsScreen() {
   const { data: items = [] } = usePlaidItems();
   const { connectBank, isConnecting, error, planLimited } = useConnectBank();
   const { data: plan } = usePlan(session?.user.id);
+  const devicePush = useDevicePush(session?.user.id);
+  const notificationStatus = devicePush.loading ? 'Checking…' : pushStatusLabel(devicePush.state);
 
   const live = items.filter((item) => item.status !== 'archived');
   const archived = items.filter((item) => item.status === 'archived');
@@ -231,6 +235,48 @@ export default function SettingsScreen() {
           <AppText variant="label" style={{ flex: 1 }}>
             Merchant rules and renames
           </AppText>
+          <ChevronRight size={18} color={colors.textDim} strokeWidth={1.75} />
+        </Pressable>
+      </Card>
+
+      <Card>
+        <Pressable
+          onPress={() => router.push('/notifications')}
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: Spacing.sm,
+            paddingVertical: Spacing.xs,
+            backgroundColor: pressed ? colors.elevated : 'transparent',
+          })}>
+          <Bell size={20} color={colors.brand} strokeWidth={1.75} />
+          <View style={{ flex: 1 }}>
+            <AppText variant="label">Notifications</AppText>
+            <AppText variant="caption" tone="dim">
+              {notificationStatus}
+            </AppText>
+          </View>
+          <ChevronRight size={18} color={colors.textDim} strokeWidth={1.75} />
+        </Pressable>
+      </Card>
+
+      <Card>
+        <Pressable
+          onPress={() => router.push('/connected-ai')}
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: Spacing.sm,
+            paddingVertical: Spacing.xs,
+            backgroundColor: pressed ? colors.elevated : 'transparent',
+          })}>
+          <Bot size={20} color={colors.brand} strokeWidth={1.75} />
+          <View style={{ flex: 1 }}>
+            <AppText variant="label">Connected AI</AppText>
+            <AppText variant="caption" tone="dim">
+              Claude, ChatGPT, Grok and Gemini
+            </AppText>
+          </View>
           <ChevronRight size={18} color={colors.textDim} strokeWidth={1.75} />
         </Pressable>
       </Card>

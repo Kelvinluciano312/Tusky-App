@@ -3,15 +3,11 @@
 Monarch-Money-style personal finance mobile app. Expo (React Native) + Supabase + Plaid Sandbox.
 Approved plan/phases: see README Status. Phases 0–13 are merged, including Phase 12's four layers
 (12a–12d, `docs/superpowers/specs/2026-09-26-phase-12-categorization-engine-design.md`). Phase 9's
-Track P (production) is live and waits only on Plaid's production access for OAuth banks. Now:
-Phase 14, monetization (`docs/superpowers/specs/2026-09-28-phase-14-monetization-design.md`),
-milestones 14a (plans and limits) → 14b (lifecycle, reconnect merge) → 14c (purchases), all merged
-→ 14d (launch readiness: Play Billing, account deletion, release builds), on `pedro-14d`.
-Phase 17, the iPhone and native iPad app (Sign in with Apple, App lock, the App Review demo account),
-is built on `kelvin` and waits for its PR and the people-only steps: plan
-`docs/superpowers/plans/2026-10-10-phase-17-ios.md`, handoff
-`docs/superpowers/plans/2026-10-10-phase-17-ios-handoff.md` (every command only a person can run,
-and the device checks, are collected there). Nothing of Phase 17 is on production yet.
+Track P (production) is live and waits only on Plaid's production access for OAuth banks. Phase 14
+(monetization, `docs/superpowers/specs/2026-09-28-phase-14-monetization-design.md`) is merged through
+14d (Play Billing, account deletion, release builds). Current work is launch prep on
+`pedro/launch-prep`: store version 1.0.0, unused permission cleanup, optional Sentry, iOS Plaid
+OAuth, and the prod migrations that go with it.
 
 **Coordination.** Pedro (`DahVincis`) and Kelvyn (`Kelvinluciano312`) share this repo. Read `COORDINATION.md` before starting work.
 
@@ -65,29 +61,6 @@ question. JS edits hot-reload via Metro — never rebuild for them.
 - **A Metro that outlived its Claude session hangs.** It still answers `/status`, but bundle requests stall, so the phone shows a white screen. After any new session, kill whatever listens on 8081 and start Metro fresh. Test with a real bundle fetch (`/node_modules/expo-router/entry.bundle?platform=android&dev=true`), not `/status`.
 - A native rebuild needs wireless adb, which works only on the same Wi-Fi: `npx expo run:android --device Pixel_10_Pro`. Expo matches the model name, not the adb serial.
 
-**iPhone and iPad (Phase 17).** Nothing is built on this PC: the code runs on Windows, the native build runs
-in EAS's cloud.
-- Dev build: `cd apps/mobile && npx eas-cli build --platform ios --profile development`. It is an ad hoc build, so
-  each device must be registered first (`npx eas-cli device:create`, open the link on the device). The first run is
-  interactive (Apple login; EAS manages certificates). On a Mac, `--profile development-simulator` builds for the
-  Simulator.
-- Metro works exactly as above: start it with `REACT_NATIVE_PACKAGER_HOSTNAME='100.108.96.124'`, and open
-  `http://100.108.96.124:8081` from the dev client (iOS has no `adb`; type or scan the address). ATS does not apply to
-  raw IP addresses, so the Tailscale address works while a release build still refuses cleartext to named hosts.
-- A native module added to `package.json` needs a new dev build on **both** platforms (`expo-apple-authentication`,
-  `expo-crypto`, `expo-local-authentication` and `expo-screen-capture` were added in Phase 17).
-- Store builds, TestFlight and App Review: `docs/ops/release.md` ("iOS builds") and `docs/ops/app-review.md`.
-
-**On the Mac (iOS Simulator).** A Mac can build and run the app locally, with no EAS and no paid Apple account:
-- Keep the repo at `~/dev/Tusky-App`, never on the Desktop or Documents (iCloud syncs those; see the gotcha below).
-- `apps/mobile/.env` must exist before Metro starts (`cp .env.example .env`, then the dev Supabase URL and anon key).
-  Without it Sign in stays disabled, and `__DEV__` logs `[tusky] Supabase is not configured`.
-- Kill any old Metro first (`lsof -ti :8081 | xargs kill`), then:
-  `cd apps/mobile && npm install && npx expo prebuild -p ios --clean && npx expo run:ios --device "iPhone 18 Pro"`.
-- Toolchain: macOS ships Ruby 2.6, which cannot install CocoaPods. Use rbenv with Ruby 3.3.x (built against a local
-  libyaml: `RUBY_CONFIGURE_OPTS=--with-libyaml-dir=…`), put `~/.rbenv/versions/<v>/bin` on `PATH` in `~/.zshrc`, then
-  `gem install cocoapods`. Watchman (Homebrew) is optional.
-
 ## Hard-won gotchas
 
 - **Expo Go cannot run this app** (native Plaid SDK). Dev builds only.
@@ -95,43 +68,6 @@ in EAS's cloud.
   Link's webview loses its `link/workflow/poll` requests while Chrome holds the bank page and returns
   to a blank screen. Test Link against OAuth banks on a physical device; everything else is fine on
   the emulator.
-- **Plaid OAuth on iOS needs a universal link, and the link-token body must say `platform`.** Android names
-  its package (`android_package_name`); iOS needs a registered `redirect_uri`
-  (`https://studiosouroboros.com/tusky/plaid/oauth`, secret `PLAID_IOS_REDIRECT_URI`, listed under Allowed redirect
-  URIs in the Plaid dashboard, and an `apple-app-site-association` file on the site). `plaid-create-link-token`
-  picks the field from `platform` (`_shared/link-platform.ts`); an old client sends none and stays Android. Without
-  the redirect URI, banks that skip OAuth still link and OAuth banks fail at the bank step. The app must not route
-  Plaid's return link: `src/app/+native-intent.tsx` returns null for it (`lib/deep-links.ts`), and Plaid's SDK
-  resumes Link itself.
-- **iOS prebuild does not run on Windows** ("Skipping generating the iOS native project files"). Check iOS config
-  there with `npx expo config --type introspect --json`; the real `ios/` check runs once on a Mac (handoff, "Findings").
-  `ios/` and `android/` are generated and gitignored, so native config goes in `app.json`.
-- **ATS is pinned in `app.json`** (`NSAllowsArbitraryLoads=false`, local networking and a `localhost` exception).
-  Expo's default introspection has arbitrary loads ON; do not remove the explicit block.
-- **`expo-calendar`'s config plugin is applied automatically** (it is on `@expo/prebuild-config`'s legacy list, applied
-  whenever the package is installed), whatever `plugins` says. `android.blockedPermissions` in `app.json` is what keeps
-  `READ_CALENDAR` and `WRITE_CALENDAR` out of the Android manifest (verified with a real prebuild). iOS gets honest
-  calendar and reminders purpose strings in `ios.infoPlist` instead, because App Store validation (ITMS-90683) wants them
-  while "Add to calendar" never reads the calendar. `expo-local-authentication` is on the same auto list.
-- **iOS 27 / Xcode 27 needs the scene lifecycle.** `app.json` sets `ios.enableSceneSupport: true` under
-  `expo-build-properties` (needs Expo >= 57.0.23). Without it the app dies at launch with SIGTRAP in
-  `_UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`. Remove the option when SDK 58 makes it the default.
-- **A constant blue "Refreshing..." bar, and a field that drops keystrokes, is Metro reloading for files that are not
-  code.** Metro's HMR server announces an update for every file-watcher event, and iCloud/Finder touching `.DS_Store`,
-  `*.icloud`, `.expo/cache` or `ios/build` is enough. `metro.config.js` blocks that noise (one regex, so every pattern
-  must be flag-less and match both path separators). If the bar returns with no code change, add the file it touches to
-  that list, and check that the repo is not inside an iCloud-synced folder. Also keep `QueryClient`'s 30 s `staleTime`
-  (`_layout.tsx`): at 0, every refocus refetched every query.
-- **On iOS, `inactive` is not "left the app".** Face ID, the Passwords bar and Control Center all pass the app through
-  `inactive`. React Query's focusManager and supabase-js's auto-refresh therefore go through `createFocusTracker`
-  (`lib/app-focus.ts`), which reports only a true leave (`background`) and return. App lock and Apple's credential
-  watch deliberately keep treating `inactive` as away.
-- **The iOS Keychain outlives an uninstall.** Delete and reinstall Tusky and the session, and the App lock preference,
-  are still there (`tusky.appLock` is deliberately not wiped, so reinstalling cannot lift the lock). Android clears its
-  keystore with the app. A first-run marker in AsyncStorage would change this; not built.
-- **Apple sessions' `amr` is not observed yet.** `FIRST_FACTOR_METHODS` in `_shared/two-factor.ts` accepts `password` and
-  `oauth` (provider Apple, or none named), which is what Supabase should report. Record the real value (handoff, M4,
-  "Still unknown") after the first Apple sign-in on a device, and fix the set if it differs.
 - `expo run:android` builds ONLY the target device's ABI — an arm64 build crashes the x86_64 emulator with "Cannot find native module". Build per device.
 - Unset `EXPO_PUBLIC_*` env vars arrive as `''`, not `undefined` — use `||` fallbacks, never `??`.
 - Env vars bake into the JS bundle at Metro start — restart Metro after editing `.env`.
@@ -247,7 +183,7 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
     - The math is `lib/settle.ts`, kept in whole cents per purchase so the balance squares exactly.
     - Anything that can move a balance must invalidate `['settle']`: payer, split, owner, hidden, private,
       category.
-  - **Questions (15d; one queue since the ask-assignee migration).** `transaction_questions`: one member asks another what a row was. Asking sets `transactions.review_assignee` to that member and clears `reviewed_at`, so only their review queue includes the row (a newer ask closes the older one). `orderQueue` still puts my open questions first, even outside the batch. The database answers a question (`af_transactions_answer_questions`) when its addressee changes the category, who spent it, the split or the memo, or reviews the row: that sets `answered_by`, marks the row reviewed for the herd, and clears the assignee. Dismissing or taking the ask back clears the assignee and returns the row to the shared queue. Undo by the person who answered reopens their ask. In-app only; push notifications come later. Question queries live under `['transactions', 'questions']`.
+  - **Questions (15d; one queue since the ask-assignee migration).** `transaction_questions`: one member asks another what a row was. Asking sets `transactions.review_assignee` to that member and clears `reviewed_at`, so only their review queue includes the row (a newer ask closes the older one). `orderQueue` still puts my open questions first, even outside the batch. The database answers a question (`af_transactions_answer_questions`) when its addressee changes the category, who spent it, the split or the memo, or reviews the row: that sets `answered_by`, marks the row reviewed for the herd, and clears the assignee. Dismissing or taking the ask back clears the assignee and returns the row to the shared queue. Undo by the person who answered reopens their ask. Those events also go out as push. `send-push` (question triggers) and the hourly `notifications-cron` deliver through Expo Push (`https://exp.host/--/api/v2/push/send`). Android is FCM V1: the service account stays in EAS credentials, and the app points `android.googleServicesFile` at `google-services.json` (Firebase project `tusky-510117`, package `com.ouroborosstudios.tusky`). The notification icon is the white mascot (`assets/images/notification-icon.png`) tinted `#256F4C`. Question queries live under `['transactions', 'questions']`.
   - **The app hides connector-only actions**: reconnect, disconnect, the Private switch and the sandbox
     tools show only when `item.user_id` is the signed-in user.
   - **`node scripts/rls-check.mjs`** proves every member sees exactly their herd minus others' private
@@ -266,6 +202,14 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   drops that table's column grants, so re-issue them afterwards. Since 9a, functions `postgres`
   creates in `public` no longer get `EXECUTE` from PUBLIC; grant it per function when one is meant to
   be called.
+- **Data API grants (Supabase, from Oct 30 2026).** New tables, views, sequences and functions in `public`
+  get no Data API access automatically, including `service_role`. Every migration that creates one must
+  grant explicitly in the same migration: `grant select, insert, update, delete on public.<table> to service_role;`
+  (Edge Functions) plus `grant usage, select on sequence ... to service_role`; only what the app needs to
+  `authenticated`, column-level where some columns are server-owned; RPCs: `revoke all on function ... from public, anon;`
+  then `grant execute ... to authenticated` or `service_role`. Never grant to `anon` (no pre-auth Data API reads).
+  Always enable RLS and add policies. Don't add `alter default privileges`. PostgREST 42501 'permission denied'
+  means a missing grant. `20261023160000_explicit_data_api_grants.sql` lists current grants.
 - **Disconnecting a bank** (`plaid-disconnect-item`, logic in `_shared/connections.ts`) calls
   `/item/remove` FIRST, and changes local state only if that succeeds or returns `ITEM_NOT_FOUND`. The
   token is the only way to stop Plaid's billing, so it is never deleted after a transient error. "Keep
@@ -411,8 +355,15 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   - **Store products (14d).** Play has one subscription per plan and period (`tusk_monthly`, …), so
     RevenueCat's ids read `tusk_monthly:<base plan>`; Test Store products may carry `_v2`. `periodOf`
     and `baseOf` (`lib/paywall.ts`) accept every form, and `productChange` hands Play the old
-    subscription id without its base plan. A higher plan or monthly → yearly applies now (proration);
-    anything else waits for renewal. `plan-refresh` answers 429 `too_soon` within 10 s of the last
+    subscription id without its base plan. It only considers this store's products (Android: ids
+    containing `:`), so an App Store id is never `oldProductIdentifier`. A higher plan or monthly →
+    yearly applies now (proration); anything else waits for renewal. On iOS that result is messaging
+    only — the purchase is not given a replacement, and a downgrade or yearly → monthly says the plan
+    changes at renewal. App Store ranking is yearly above monthly within each tier, highest tier first
+    (herd, then tusk, then tusklet), which is the same comparison. A live subscription on the other
+    store disables the paywall buttons (`You subscribe through the {store}. Change your plan there.`)
+    and `useBuy` refuses the purchase. Test Store keys are exempt: their ids have no colon.
+    `plan-refresh` answers 429 `too_soon` within 10 s of the last
     refresh (`subscriptions.refreshed_at`, claimed in one conditional update); the app then refetches
     the plan at 15 s and 60 s.
   - **Deleting an account (14d, 16d).** `delete-account` (logic in `_shared/account.ts`) takes
@@ -432,6 +383,21 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
     (`deleteWarning`). A deleted member's settlements go with them.
   - **Release builds.** EAS profiles and the Play upload flow: `docs/ops/release.md`. **Every store build
     is production** (real banks), internal testing included; Sandbox is for dev builds only. Legal pages live on the studio site (Ouroboros-Inc repo, `public/tusky/`); `constants/legal.ts` holds the URLs.
+    The user-facing version is `expo.version` in `app.json` (1.0.0). `eas.json` `appVersionSource: remote`
+    stores only `android.versionCode` and `ios.buildNumber`; `eas build:version:set` reseeds those integers
+    and does not change 1.0.0. `runtimeVersion` policy is `appVersion`, so 1.0.0 starts a new OTA runtime.
+  - **Crash reporting.** `@sentry/react-native` (Expo plugin in `app.json`, Metro via
+    `getSentryExpoConfig`). `initCrashReporting` (`lib/sentry.ts`) calls `Sentry.init` only when
+    `EXPO_PUBLIC_SENTRY_DSN` is a non-empty string; `''` (an unset `EXPO_PUBLIC_*` var) leaves it off.
+    `sendDefaultPii` is false and traces are off. The root layout's `RootErrorBoundary` shows
+    "Something went wrong" and Try again even when the DSN is empty; `componentDidCatch` reports only
+    if Sentry started. No DSN, org, project or auth token is committed.
+    Setup, once a Sentry project exists: put the DSN in `apps/mobile/.env` as `EXPO_PUBLIC_SENTRY_DSN`
+    and restart Metro. For EAS, `npx eas-cli env:set --environment production --name EXPO_PUBLIC_SENTRY_DSN --value <dsn> --visibility plaintext`.
+    Source maps need `SENTRY_AUTH_TOKEN` (sensitive, EAS only, never git), plus `SENTRY_ORG` and
+    `SENTRY_PROJECT` (plaintext). The plugin warns and falls back to those env vars when `organization`
+    and `project` are not in `app.json`; do not put `authToken` in the plugin. A native rebuild is
+    required after adding the package. Empty DSN means the next build reports nothing.
 - **First run** (Phase 15c). The root layout gates a session with `gateFor` (`lib/first-run.ts`):
   `accept-terms` until the active `terms` consent matches `TERMS_VERSION` (`constants/legal.ts`), then
   `onboarding` until `profiles.onboarded_at` is set, then the app. A failed read opens the app.
@@ -446,20 +412,28 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
     (`passwordsMatch`). The hosted projects enforce length and `lower_upper_letters_digits_symbols` in
     the Auth dashboard (`config.toml` is only the local copy). Existing users keep signing in; the
     rule applies on their next change.
-- **Recurring → calendar** (15g). Tapping a recurring row offers "Add to calendar", which opens the
-  phone's own new-event screen through `createEventInCalendarAsync` from `expo-calendar/legacy`
-  (SDK 57 made the root export throw). It needs no calendar permission, so the app must not request
-  READ/WRITE_CALENDAR (that would change the Play Data safety answers). The config plugin is NOT optional
-  though: it is applied automatically once the package is installed, so `android.blockedPermissions` in
-  `app.json` is what keeps those permissions out (see the gotcha above). `lib/calendar.ts` (`eventFor`) builds
-  the all-day repeating event.
-  expo-calendar is native: dev clients need a rebuild.
+- **Recurring → calendar** (15g). Tapping a recurring row offers "Add to calendar".
+  `addToPhoneCalendar` (`lib/calendar.ts`) asks for calendar access, then
+  `createEventInCalendarAsync` from `expo-calendar/legacy` (SDK 57 made the root export throw)
+  opens the phone's own new-event screen. That request lives only in `app/recurring.tsx`, on the
+  tap. The expo-calendar plugin's `calendarPermission` is
+  "Tusky adds your recurring bills to your calendar when you ask it to." Setting it to `false`
+  deletes `NSCalendarsUsageDescription` and `NSCalendarsFullAccessUsageDescription` during prebuild,
+  which is the ITMS-90683 rejection: the linked pod still references `EKEventStore`.
+  `remindersPermission` is a short honest string. App code never uses reminders, but the same pod
+  references them, so Apple can require `NSRemindersUsageDescription` and
+  `NSRemindersFullAccessUsageDescription`. Android `READ_CALENDAR` and `WRITE_CALENDAR` stay in the
+  manifest (the plugin adds them). `android.blockedPermissions` still strips
+  `READ_EXTERNAL_STORAGE` and `WRITE_EXTERNAL_STORAGE` (template / image / file-system; the app
+  never reads storage). `expo-secure-store` is listed with `faceIDPermission: false`: the app does
+  not use biometrics, and the default Face ID string is vague enough for Apple to reject.
+  `eventFor` builds the all-day repeating event. expo-calendar is native: dev clients need a rebuild.
 - **Account & privacy** (`app/account.tsx`, 15f) holds sign-in, the AI and crowd switches
   (`components/privacy-switches.tsx`), legal links, and a quiet "Delete my account" at the bottom.
   Settings links to it in one row.
 - **Two-step sign-in (16e).** Opt-in (`profiles.two_factor`, default off), by emailed code, **bound to the session on the server**.
   - **Why not `amr`.** `verifyOtp({ type: 'email' })` makes its OWN session with `amr` `[{method:'otp'}]` and no password anywhere, so a mailbox alone could mint a "verified" session and skip the password. The JWT's `amr` is therefore never the proof (the first 16e design was exactly that, and was wrong).
-  - **The rule.** A session is verified when `two_factor_sessions` has a row for its `session_id` (and the user's id). Only the `two-factor` Edge Function writes it: POST `{ code }` from a session whose `amr` has a first factor, `password` or an Apple `oauth` sign-in (`hasFirstFactor`; otherwise 403 `password_session_required`, a code kept for old clients: an otp-, magiclink- or recovery-created session can never be marked), it checks the code on a throwaway anon client (`verifyOtp`, then revokes that probe session), and marks the CALLER'S session. Wrong code: 403 `wrong_code`. **Attempts are reserved atomically BEFORE the code is checked** (`take_two_factor_attempt`, service role only, one advisory lock per user): at most 5 per session AND 10 per user across all sessions in 15 minutes, else 429 `too_many_attempts` (`two_factor_failures`; a fresh sign-in is not a fresh budget, and parallel guesses cannot slip past a stale count). A wrong code keeps its attempt, success clears the user's, and a check that could not run (outage) refunds its attempt. The vendor's own limits sit underneath. The function must NOT call `requireSecondStep`. The session is not replaced, and a token refresh keeps its `session_id`, so it stays verified. Both tables are server-only (RLS on, no policies, no grants) and have FKs to `auth.sessions` with `on delete cascade`, so signing out clears them.
+  - **The rule.** A session is verified when `two_factor_sessions` has a row for its `session_id` (and the user's id). Only the `two-factor` Edge Function writes it: POST `{ code }` from a session whose `amr` has `password` (otherwise 403 `password_session_required`: an otp- or recovery-created session can never be marked), it checks the code on a throwaway anon client (`verifyOtp`, then revokes that probe session), and marks the CALLER'S session. Wrong code: 403 `wrong_code`. **Attempts are reserved atomically BEFORE the code is checked** (`take_two_factor_attempt`, service role only, one advisory lock per user): at most 5 per session AND 10 per user across all sessions in 15 minutes, else 429 `too_many_attempts` (`two_factor_failures`; a fresh sign-in is not a fresh budget, and parallel guesses cannot slip past a stale count). A wrong code keeps its attempt, success clears the user's, and a check that could not run (outage) refunds its attempt. The vendor's own limits sit underneath. The function must NOT call `requireSecondStep`. The session is not replaced, and a token refresh keeps its `session_id`, so it stays verified. Both tables are server-only (RLS on, no policies, no grants) and have FKs to `auth.sessions` with `on delete cascade`, so signing out clears them.
   - **Enforcement.** `private.my_herd_id()` returns null when `two_factor` is on and `private.session_verified()` is false, so every herd policy (and `my_account_ids`) shows and accepts nothing to an unverified session. Own profile, subscription and consents stay reachable, so the gate can tell why. `public.my_second_step_done()` is the app's read of the same boolean. The client has no UPDATE on `two_factor`: only `set_two_factor(p_on)`, which itself needs a verified session (so a password alone cannot switch it off or on). Edge Functions run as the service role, so each user-facing one calls `requireSecondStep` (`_shared/lib.ts`, pure rule in `_shared/two-factor.ts`) right after `getAuthedUser`: 403 `two_factor_required`. Put it in any NEW user-facing function. `rls-check` has the `tf_*` cases (otp-only claims, another user's marked session, unmarked sessions).
   - **Known limit.** Whoever controls the mailbox can reset the password and then pass the code too: email-code two-step protects a stolen password, not a stolen mailbox.
   - **App.** `useFirstRun` also reads `profiles.two_factor` and, only when it is on, `my_second_step_done()`; `gateFor(state, TERMS_VERSION)` returns `verify` first when `state.secondStepDone` is not true (`lib/two-factor.ts`, `lib/first-run.ts`). Needs SMTP and a Magic Link template showing `{{ .Token }}` per project; both projects have them since 2026-10-06 (Resend; the dashboard settings are listed in `docs/ops/production.md`, "Settings outside the repo").
@@ -467,9 +441,7 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
 - **Dialogs (16f).** Never use React Native's `Alert`: ESLint refuses the import. `dialog.alert(title, message?, buttons?, options?)` (`components/ui/dialog.tsx`) has the same signature and semantics, so it works from hooks and mutation callbacks outside React. `<DialogHost />` sits once in the root layout and is itself a `Modal`, so it shows above Sheets. Several calls queue; a button closes the dialog first, then runs its `onPress`. Scrim tap and the back button press the `cancel` button (or just dismiss, or do nothing with `cancelable: false`). The queue logic is pure (`lib/dialog-queue.ts`, tested). `Button` has a `destructive` variant.
 - **Screen sizes (16g).** Phones fill the width and stay portrait (`app.json` `orientation: portrait`).
   Android 16 ignores that lock on windows 600dp and wider, so tablets rotate: every screen must work
-  in landscape. The iPad does the same by design (Phase 17): `ios.supportsTablet` with the four iPad
-  orientations in `UISupportedInterfaceOrientations~ipad`, the iPhone list portrait only, and no
-  `UIRequiresFullScreen`, so Split View and Slide Over are in play too. The same `Layout` caps serve it. `constants/theme.ts` `Layout` holds the caps (`maxContent` 640, `maxWide` 1040,
+  in landscape. `constants/theme.ts` `Layout` holds the caps (`maxContent` 640, `maxWide` 1040,
   `maxSheet` 560, `maxDialog` 420). Spread `Layout.column` into every ScrollView/list
   `contentContainerStyle` (or wrap fixed content in `<Column>`, `components/ui/column.tsx`), and
   `Layout.sheet` into a bottom sheet's panel. A one-off Modal sheet dims with a full-screen
@@ -489,9 +461,15 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
 - **`Sheet` (`components/ui/sheet.tsx`) runs its close animation only when mounted.** A no-op
   `setMounted(false)` on a closed sheet made React drop the render-phase `setMounted(true)` on the
   next open, and no Sheet-based picker ever appeared. Keep the `else if (mounted)`.
-- **Bottom sheets need `KeyboardAvoidingView behavior="padding"` on Android too.** A `Modal` is its own
-  window: the activity's resize for the keyboard never reaches it, and a text field there has the whole
-  sheet covered by the keyboard (`budget-sheet.tsx` and `category-sheet.tsx` are the reference).
+- **Bottom sheets track the keyboard themselves.** `Sheet` (`components/ui/sheet.tsx`) lifts by the
+  keyboard height and caps its height to the band above it (`lib/sheet-keyboard.ts`), on Android and
+  iOS. Edge-to-edge (SDK 57, and Android 16 regardless of `app.json`) does not resize the window, and
+  a `Modal` is its own window, so `softwareKeyboardLayoutMode` cannot do this. A content-sized sheet
+  would otherwise collapse under the keyboard — the category picker's short search results did.
+  Lists inside a sheet use `sheetListStyle` and `keyboardShouldPersistTaps="handled"` (`SheetScroll`).
+  Do not add a second `KeyboardAvoidingView` around `Sheet`. Full screens that are not modals
+  (sign-in, sign-up, and the other auth screens, plus the invite-code screen) use `KeyboardScreen`,
+  which pads by the same keyboard height.
 - **App pure logic is tested with `npm test`** (`node --test src/lib/*.test.ts`; Node strips the types).
   A module under test may import other modules only as `import type`, or at runtime by relative
   `./x.ts` path (`allowImportingTsExtensions` is on). A `@/` alias or a React Native import breaks
@@ -506,8 +484,6 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   - Swipe right to accept, left to skip to the back; Undo reverses the last move.
   - The deck logic is pure (`deckReducer`/`topCard` in `lib/review.ts`); the gestures use Reanimated 4 and Gesture Handler (`GestureHandlerRootView` wraps the root layout).
   - Write shared values with `.set()` and read them with `.get()`, never `.value`: the React Compiler lint rejects `.value` writes.
-  - The `review` screen sets `gestureEnabled: false` (`_layout.tsx`). iOS's edge swipe-back would fight the deck's own
-    swipe; Back stays the header button, as on Android. Keep it if the screen's options are ever rewritten.
 - **Review window (16b).** Only the last two weeks go to review. A row sync inserts dated before its
   Item's `created_at` minus `REVIEW_WINDOW_DAYS` (14) gets `reviewed_at = now(), auto_reviewed = true`
   (`reviewCutoff`, `partitionAutoReview` in `_shared/review.ts`). Those rows go in their own upsert
@@ -536,21 +512,39 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   There is no `/item/public_token/exchange` afterwards — the token does not change. A successful sync
   is what returns the Item to `active`, which is why `plaid-sync-transactions` selects
   `status in ('active','login_required')` rather than just active.
-- **Public functions** (`verify_jwt = false` in `supabase/config.toml`) are called by a service, not a user, and
-  each checks its own proof first: `plaid-webhook` (Plaid's ES256 JWT, `verifyPlaidWebhook` in `_shared/webhook.ts`),
-  `plan-enforcer` (the cron secret), `revenuecat-webhook` (its Authorization value) and `apple-notifications`
-  (Apple's signed JWS, below). Never ship another `verify_jwt = false` function without equivalent verification.
-  `plaid-webhook` replies 200 at once and syncs in `EdgeRuntime.waitUntil` (Plaid abandons a delivery after
-  10s and retries any non-200 for 24h). The sync itself is `syncItem` in `_shared/sync.ts`, shared with
-  `plaid-sync-transactions`.
+- **Plaid OAuth return (iOS).** The app sends `platform: Platform.OS` with the link token.
+  `linkTokenClientConfig` (`_shared/link-token.ts`) puts `redirect_uri`
+  `https://studiosouroboros.com/tusky/plaid-oauth` on the token when platform is `ios`, and
+  `android_package_name` `com.ouroborosstudios.tusky` for Android and for a missing platform (an old
+  client). Never both: Plaid rejects the pair. `app.json` `ios.associatedDomains` is
+  `applinks:studiosouroboros.com`; prebuild writes the associated-domains entitlement, and the next
+  EAS iOS build (managed credentials) enables the capability on `com.ouroborosstudios.tusky`.
+  `react-native-plaid-link-sdk` 13 opens Link with `createPlaidLinkSession` and keeps `linkSession`
+  until exit. The iOS module has no resume method; the README's OAuth note is to register the bundle
+  id and redirect URI in the Plaid dashboard, and the universal link returns through the associated
+  domain. The studio site already hosts both (Ouroboros-Inc, merged): `public/tusky/plaid-oauth.html`
+  and `public/.well-known/apple-app-site-association` (`M3877DV975.com.ouroborosstudios.tusky`, path
+  `/tusky/plaid-oauth*`). Still outside this repo: register that redirect URI, with no query string,
+  on the Sandbox and production Plaid dashboards, and confirm the next EAS iOS build's provisioning
+  profile includes Associated Domains. OAuth banks still need a physical device.
+- **`plaid-webhook` is the only public function** (`verify_jwt = false` in `supabase/config.toml`):
+  Plaid calls it, not a user. Its auth is Plaid's ES256 JWT, checked by `verifyPlaidWebhook` in
+  `_shared/webhook.ts` before anything else runs. Never ship another `verify_jwt = false` function
+  without equivalent verification. It replies 200 at once and syncs in `EdgeRuntime.waitUntil`
+  (Plaid abandons a delivery after 10s and retries any non-200 for 24h). The sync itself is
+  `syncItem` in `_shared/sync.ts`, shared with `plaid-sync-transactions`.
 - **Plaid troubleshooting log** (`plaid_events`, server-only). Plaid support asks for a `request_id`,
   Plaid's `item_id` and Link's `link_session_id`, and Free-plan function logs last about a day, so
   they are kept in a table: 90 days (pg_cron `plaid-events-prune`), deleted with the user. Every write
   goes through `recordPlaidEvent` (`_shared/plaid-log.ts`), which never throws: a lost log row must
   never fail a sync, a link or a disconnect. `plaidErrorFields` reads only `response.data` and the
   message, never the request. `item_id` has no foreign key on purpose, so the log outlives a deleted
-  bank. The app reports Link exits to `plaid-link-event` (30 per user per hour) and sends
-  `link_session_id` with the token exchange. A new Plaid call that can fail should record an event.
+  bank. The app reports Link exits, and OPEN / SELECT_INSTITUTION / ERROR, to `plaid-link-event`
+  (30 of those client events per user per hour, counted together) and sends `link_session_id` with
+  the token exchange. `platform` (`ios` or `android`, or null) is on the same row. A new Plaid call
+  that can fail should record an event. Apply `20261023170000_plaid_events_platform.sql` before
+  redeploying `plaid-create-link-token` and `plaid-link-event`, or the new column is missing and the
+  swallowed insert drops the log line.
 - Webhook URLs: new Items get one on `linkTokenCreate`. Items linked before 2026-09-22 have none,
   and Plaid then silently sends nothing — either dev action below registers it.
 - `plaid-sandbox` is **dev/test only**, with two actions: `reset_login` forces a real
@@ -572,46 +566,4 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   unencrypted file. Android's keystore rejects values over ~2 KB, so a value is chunked behind a
   manifest; a missing chunk reads as signed out, and keystore errors never throw. Old AsyncStorage
   sessions migrate on first read. Never pass `storage: AsyncStorage` to `createClient` again.
-  See `docs/ops/security-review-2026-09-27.md`. Since Phase 17 `supabase.ts` also passes
-  `keychainAccessible: WHEN_UNLOCKED_THIS_DEVICE_ONLY`, and `createSecureStorage(secure, legacy?, options?)` hands the
-  options to every read, write and delete, chunks included: on iOS the session never leaves the phone in a backup
-  and is unreadable while the phone is locked. Android ignores the option. Keep options on ALL calls, or a chunk
-  is stored under a weaker class than its manifest.
-- **Sign in with Apple** (Phase 17, iOS only; the button renders nothing on Android). `lib/apple-auth.ts`: Apple gets the
-  SHA-256 **hex** of a random nonce and Supabase gets the **raw** nonce (`signInWithIdToken({ provider: 'apple' })`):
-  Supabase hashes the raw one and compares it with the claim Apple embedded. Apple shares the person's name only on the first authorization, so
-  `saveAppleName` keeps it, and only before onboarding (an existing account that links Apple keeps its own name). A
-  "Hide My Email" address is a relay: confirmation and two-step mail reaches it only once the sender is registered
-  with Apple (`docs/ops/production.md`). Supabase links an Apple sign-in to an existing account by verified email, which
-  is why email confirmation must stay ON in production. `useAppleCredentialWatch()` signs out on a `REVOKED` credential
-  state, on launch and on every return to the foreground (`NOT_FOUND` and errors are ignored). The terms checkbox does
-  not gate Apple: the `accept-terms` screen asks Apple users instead. Never log an identity token or an authorization code.
-- **Deleting an Apple account** (Guideline 5.1.1(v)). `delete-account` takes one of two proofs (`parseProof` in
-  `_shared/account.ts`): `{ password }` or `{ apple: { identity_token, authorization_code } }`, and the app picks the kind
-  with `deleteProofKind` (`apple` on iOS when an Apple identity exists, else `password`). The Apple user to match is read
-  from the caller's own identity on the server, never from the request (`verifyAppleIdentity`: RS256 against Apple's keys,
-  issuer, audience `com.ouroborosstudios.tusky`, at most 10 minutes old). The authorization code is single-use and lives 5
-  minutes, so it is traded for a refresh token **before** the slow Plaid pass, and the token is revoked after the user is
-  gone. A refused or unreachable Apple never fails a deletion; a wrong proof is 403 `apple_unverified` with nothing touched.
-  Secrets `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`; without them it deletes but logs `apple: not configured`.
-  Accepted limit: a password proof (for example from Android) cannot revoke Apple's grant.
-- **`apple-notifications`** is Apple's server-to-server endpoint (public, `verify_jwt = false`). The body's `payload` must be
-  a JWS signed by Apple (`verifyAppleNotification`) or the answer is 401 before anything else runs. `consent-revoked` and
-  `account-delete` end that user's sessions (`user_for_apple_sub`, `end_user_sessions`, service_role only); the e-mail
-  events are logged by type. It never deletes data: an orphaned account's banks are archived by `plan-enforcer` when
-  its trial ends, which stops Plaid billing. The Apple user id is never logged.
-- **App lock and privacy shield** (Phase 17, iOS and Android). Opt-in per device and never synced: `tusky.appLock` in the
-  keystore (`lib/app-lock-store.ts`, read synchronously so the first frame is already locked). `AppLockProvider`
-  (`components/app-lock.tsx`) locks a signed-in user at cold start and after `LOCK_AFTER_MS` (60 s) away
-  (`shouldLockOnResume`). The lock is a full-screen `Modal`, so it covers sheets, dialogs and Plaid Link; **Sign out** is
-  its escape, and a signed-out app never locks. Turning the switch on or off needs one successful prompt, and on needs a
-  device passcode or biometrics. `lib/privacy-shield.ts`: iOS always blurs Tusky in the app switcher
-  (`enableAppSwitcherProtectionAsync`); Android, only while the lock is on, blanks Recents and blocks screenshots
-  (`preventScreenCaptureAsync('app-lock')`, FLAG_SECURE).
-- **Demo Items for App Review** (Phase 17). `plaid_items.is_demo` marks a seeded bank that has **no `plaid_tokens` row and
-  no Plaid Item**. `plaid-sync-transactions`, `plaid-webhook` and both queries in `_shared/enforce.ts` filter
-  `is_demo = false`, so Plaid is never asked about it; `claimItem` is deliberately untouched, and `disconnectItem` already
-  skips Plaid when there is no token row. `authenticated` has no INSERT or UPDATE on the column. `node scripts/demo-seed.mjs
-  <user-id> [--print]` builds the account (dev-only unless `--print`, one transaction, idempotent) and gives it a 90-day
-  `trial`, **not** a comp, because `revenuecat.ts` never overwrites a comped row and a reviewer must be able to buy.
-  Procedure and review notes: `docs/ops/app-review.md`.
+  See `docs/ops/security-review-2026-09-27.md`.
