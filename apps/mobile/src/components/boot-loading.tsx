@@ -20,6 +20,7 @@ import {
   DOT_MIN_OPACITY,
   DOT_PULSE_MS,
   DOT_STATIC_OPACITY,
+  ART_READY_FALLBACK_MS,
   EAR_FLAP_DEG,
   EAR_FLAP_MS,
   EAR_FLAP_REST_MS,
@@ -60,12 +61,20 @@ function useReduceMotion(): boolean | null {
 
 /**
  * Shown under the native splash while fonts, session, and the first-run gate
- * finish. Frame 0 is the splash exactly (same green, same white elephant at
- * 180pt, centered), then the elephant breathes, flaps its ears, and three dots
- * pulse below. Reduce motion shows the still elephant and still dots.
+ * finish, and held briefly after the splash hides so a fast restore still
+ * shows the animation. Frame 0 is the splash exactly (same green, same white
+ * elephant at 180pt, centered). `play` starts the breath, ear flaps, and
+ * pulsing dots. Reduce motion shows the still elephant and still dots.
  * Reanimated runs on the UI thread, so a busy JS thread during boot cannot stutter it.
  */
-export function BootLoading({ onArtReady }: { onArtReady?: () => void } = {}) {
+export function BootLoading({
+  onArtReady,
+  play = false,
+}: {
+  onArtReady?: () => void;
+  /** Start motion only after the native splash has hidden, so the hand-off is still the rest pose. */
+  play?: boolean;
+} = {}) {
   const reduce = useReduceMotion();
   // The native splash stays up until all three layers have drawn, so the hand-off never shows a bare green frame.
   const [layersLoaded, setLayersLoaded] = useState(0);
@@ -73,6 +82,10 @@ export function BootLoading({ onArtReady }: { onArtReady?: () => void } = {}) {
   useEffect(() => {
     if (layersLoaded >= LAYER_COUNT) onArtReady?.();
   }, [layersLoaded, onArtReady]);
+  useEffect(() => {
+    const timer = setTimeout(() => onArtReady?.(), ART_READY_FALLBACK_MS);
+    return () => clearTimeout(timer);
+  }, [onArtReady]);
   const { animate } = bootMotion(reduce !== false);
 
   const breath = useSharedValue(0);
@@ -84,7 +97,7 @@ export function BootLoading({ onArtReady }: { onArtReady?: () => void } = {}) {
 
   useEffect(() => {
     const dots = [dot0, dot1, dot2];
-    if (reduce === null) return;
+    if (!play || reduce === null) return;
     if (!animate) {
       for (const v of [breath, ear, ...dots]) {
         cancelAnimation(v);
@@ -104,7 +117,7 @@ export function BootLoading({ onArtReady }: { onArtReady?: () => void } = {}) {
     return () => {
       for (const v of [breath, ear, dotsShown, ...dots]) cancelAnimation(v);
     };
-  }, [animate, reduce, breath, ear, dot0, dot1, dot2, dotsShown]);
+  }, [play, animate, reduce, breath, ear, dot0, dot1, dot2, dotsShown]);
 
   const elephantStyle = useAnimatedStyle(() => ({
     transform: [

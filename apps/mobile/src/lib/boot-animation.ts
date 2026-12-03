@@ -60,3 +60,19 @@ export function dotDelay(i: number): number {
 export function earCycleMs(): number {
   return EAR_FLAP_MS * 4 + EAR_FLAP_REST_MS;
 }
+
+/**
+ * After the native splash hides, keep the JS elephant up at least this long
+ * so a fast session restore cannot skip the animation. Matches one breath out.
+ */
+export const BOOT_VISIBLE_MS = 1_400;
+/** If a layer never fires onLoadEnd, don't leave the native splash up until the 8 s timeout. */
+export const ART_READY_FALLBACK_MS = 1_000;
+/** hideAsync can hang; start the hold even if it never resolves. */
+export const SPLASH_HIDE_FALLBACK_MS = 400;
+
+/** The boot elephant stays up until the app is ready and the hold has finished, unless the 8 s timeout fires. */
+export function shouldShowBoot(opts: { bootTimedOut: boolean; ready: boolean; holdDone: boolean }): boolean {
+  if (opts.bootTimedOut) return false;
+  return !opts.ready || !opts.holdDone;
+}
