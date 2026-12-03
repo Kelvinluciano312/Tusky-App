@@ -92,8 +92,24 @@ Deno.test('an expired purchase leaves a running trial alone', () => {
   assertEquals(subscriptionFromRc(s, TRIAL, NOW, false), null);
 });
 
-Deno.test('a comp row is never changed, even by a live purchase', () => {
-  const s = sub({ tusk_herd: { product: 'tusk_herd:monthly', expires: FUTURE } }, { 'tusk_herd:monthly': { store: 'play_store' } });
+Deno.test('a live purchase of a better plan replaces a comp row', () => {
+  const s = sub({ tusk_herd: { product: 'tusk_herd_yearly:tusk-herd-yearly', expires: FUTURE } }, { 'tusk_herd_yearly:tusk-herd-yearly': { store: 'play_store' } });
+  assertEquals(subscriptionFromRc(s, COMP, NOW, false), { plan: 'tusk_herd', store: 'play', status: 'active', expires_at: FUTURE });
+});
+
+Deno.test('a live purchase of the same plan as the comp replaces it', () => {
+  const s = sub({ tusk: { product: 'tusk:monthly', expires: FUTURE } }, { 'tusk:monthly': { store: 'play_store' } });
+  assertEquals(subscriptionFromRc(s, COMP, NOW, false)?.store, 'play');
+});
+
+Deno.test('a purchase of a lesser plan leaves a comp row alone', () => {
+  const s = sub({ tusklet: { product: 'tusklet:monthly', expires: FUTURE } }, { 'tusklet:monthly': { store: 'play_store' } });
+  assertEquals(subscriptionFromRc(s, COMP, NOW, false), null);
+});
+
+Deno.test('a comp row is never expired or touched when nothing is live', () => {
+  assertEquals(subscriptionFromRc(sub({}), COMP, NOW, false), null);
+  const s = sub({ tusk_herd: { product: 'tusk_herd:monthly', expires: PAST } }, { 'tusk_herd:monthly': { store: 'play_store' } });
   assertEquals(subscriptionFromRc(s, COMP, NOW, false), null);
 });
 
