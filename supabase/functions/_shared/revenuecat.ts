@@ -46,7 +46,8 @@ const endOf = (e: RcEntitlement): string | null =>
 
 /**
  * The row RevenueCat's state calls for, or null to leave the current row
- * alone: a comp row, a trial nobody has paid over, or a user we have no row for.
+ * alone: a comp row a purchase doesn't improve on, a trial nobody has paid
+ * over, or a user we have no row for.
  */
 export function subscriptionFromRc(
   s: RcSubscriber,
@@ -54,7 +55,7 @@ export function subscriptionFromRc(
   now: Date,
   allowTest: boolean,
 ): SubRow | null {
-  if (!current || current.store === 'comp') return null;
+  if (!current) return null;
 
   const ours = PAID.flatMap((plan) => {
     const e = s.entitlements[plan];
@@ -69,6 +70,14 @@ export function subscriptionFromRc(
   });
 
   const live = ours.find((x) => x.live);
+  // A comp row is a gift, not a purchase: it is never expired or downgraded
+  // here. But money paid for the same plan or a better one must show up, so a
+  // live purchase that doesn't rank below the comp replaces it.
+  if (current.store === 'comp') {
+    const gifted = PAID.indexOf(current.plan as PaidPlan);
+    if (!live || (gifted !== -1 && PAID.indexOf(live.plan) > gifted)) return null;
+    return { plan: live.plan, store: live.store, status: live.billing ? 'grace' : 'active', expires_at: live.until };
+  }
   if (live) {
     return { plan: live.plan, store: live.store, status: live.billing ? 'grace' : 'active', expires_at: live.until };
   }
