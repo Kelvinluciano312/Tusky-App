@@ -18,6 +18,11 @@ import { Palette } from '@/constants/theme';
 import { TERMS_VERSION } from '@/constants/legal';
 import { gateFor } from '@/lib/first-run';
 import {
+  BOOT_VISIBLE_MS,
+  SPLASH_HIDE_FALLBACK_MS,
+  shouldShowBoot,
+} from '@/lib/boot-animation';
+import {
   SPLASH_GATE_TIMEOUT_MS,
   canOpenNotificationRoute,
 } from '@/lib/notifications';
@@ -115,7 +120,6 @@ function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
   // Ref + bump: taps arrive from Expo before the Stack is up; we open once gate is app.
   const pendingNotificationRoute = useRef<string | null>(null);
   const [pendingNotificationVersion, setPendingNotificationVersion] = useState(0);
-  const showNavigator = ready || bootTimedOut;
 
   // A function answering 403 two_factor_required means the gate's answer is stale: ask again.
   const queryClient = useQueryClient();
@@ -152,18 +156,37 @@ function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
   }, []);
 
   // The boot elephant reports when its art has drawn; until then the native splash covers it.
+  // After the splash hides, keep the elephant up for BOOT_VISIBLE_MS so a fast restore
+  // cannot skip the animation (that is what looked like the old loading screen).
   const [bootArtReady, setBootArtReady] = useState(false);
+  const [splashHidden, setSplashHidden] = useState(false);
+  const [bootHoldDone, setBootHoldDone] = useState(false);
   const onBootArtReady = useCallback(() => setBootArtReady(true), []);
 
   useEffect(() => {
-    if (!bootTimedOut && !(fontsLoaded && (bootArtReady || showNavigator))) return;
-    // Hide as soon as our branded boot UI (or the navigator) can take over.
+    if (!bootTimedOut && !(fontsLoaded && bootArtReady)) return;
+    let cancelled = false;
+    const markHidden = () => {
+      if (!cancelled) setSplashHidden(true);
+    };
     // catch: hideAsync can reject if preventAutoHide never resolved; still paint.
-    void SplashScreen.hideAsync().catch(() => undefined);
-  }, [fontsLoaded, bootTimedOut, ready, bootArtReady, showNavigator]);
+    void SplashScreen.hideAsync().catch(() => undefined).finally(markHidden);
+    const fallback = setTimeout(markHidden, SPLASH_HIDE_FALLBACK_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(fallback);
+    };
+  }, [fontsLoaded, bootArtReady, bootTimedOut]);
 
-  if (!showNavigator) {
-    return <BootLoading onArtReady={onBootArtReady} />;
+  useEffect(() => {
+    if (!splashHidden) return;
+    const timer = setTimeout(() => setBootHoldDone(true), BOOT_VISIBLE_MS);
+    return () => clearTimeout(timer);
+  }, [splashHidden]);
+
+  const showBoot = shouldShowBoot({ bootTimedOut, ready, holdDone: bootHoldDone });
+  if (showBoot) {
+    return <BootLoading onArtReady={onBootArtReady} play={splashHidden} />;
   }
 
   return (

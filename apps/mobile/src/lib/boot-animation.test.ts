@@ -13,11 +13,15 @@ import {
   DOT_STATIC_OPACITY,
   EAR_FLAP_DEG,
   EAR_FLAP_SQUASH,
+  ART_READY_FALLBACK_MS,
+  BOOT_VISIBLE_MS,
+  SPLASH_HIDE_FALLBACK_MS,
   SPLASH_IMAGE_SIZE,
   bootMotion,
   dotDelay,
   earCycleMs,
   earOrigin,
+  shouldShowBoot,
 } from './boot-animation.ts';
 import { BOOT_BACKGROUND } from './notifications.ts';
 
@@ -72,11 +76,23 @@ test('BootLoading component wires the splash art, reduce motion, and an a11y lab
   // Each layer reports its first draw (success or failure) and skips Android's default fade-in.
   assert.equal(src.match(/onLoadEnd=\{layerDone\}/g)?.length, 3);
   assert.equal(src.match(/fadeDuration=\{0\}/g)?.length, 3);
+  assert.match(src, /ART_READY_FALLBACK_MS/);
+  assert.match(src, /play \|\| reduce === null/);
 });
 
-test('root layout keeps the splash up until the boot art draws, and keeps the 8 s timeout', () => {
+test('a fast boot still shows the elephant after the splash hides, and the 8 s timeout still wins', () => {
+  assert.ok(BOOT_VISIBLE_MS >= BREATH_MS);
+  assert.ok(ART_READY_FALLBACK_MS < 8_000 && SPLASH_HIDE_FALLBACK_MS < ART_READY_FALLBACK_MS);
+  // The bug: data is already ready while the native splash is up.
+  assert.equal(shouldShowBoot({ bootTimedOut: false, ready: true, holdDone: false }), true);
+  assert.equal(shouldShowBoot({ bootTimedOut: false, ready: true, holdDone: true }), false);
+  assert.equal(shouldShowBoot({ bootTimedOut: false, ready: false, holdDone: true }), true);
+  assert.equal(shouldShowBoot({ bootTimedOut: true, ready: false, holdDone: false }), false);
+
   const src = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
-  assert.match(src, /<BootLoading onArtReady=\{onBootArtReady\} \/>/);
-  assert.match(src, /if \(!bootTimedOut && !\(fontsLoaded && \(bootArtReady \|\| showNavigator\)\)\) return;/);
+  assert.match(src, /<BootLoading onArtReady=\{onBootArtReady\} play=\{splashHidden\} \/>/);
+  assert.match(src, /if \(!bootTimedOut && !\(fontsLoaded && bootArtReady\)\) return;/);
+  assert.match(src, /setTimeout\(\(\) => setBootHoldDone\(true\), BOOT_VISIBLE_MS\)/);
   assert.match(src, /setTimeout\(\(\) => setBootTimedOut\(true\), SPLASH_GATE_TIMEOUT_MS\)/);
+  assert.doesNotMatch(src, /bootArtReady \|\| showNavigator/);
 });
