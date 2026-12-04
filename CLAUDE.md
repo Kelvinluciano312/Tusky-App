@@ -7,7 +7,12 @@ Track P (production) is live and waits only on Plaid's production access for OAu
 (monetization, `docs/superpowers/specs/2026-09-28-phase-14-monetization-design.md`) is merged through
 14d (Play Billing, account deletion, release builds). Current work is launch prep on
 `pedro/launch-prep`: store version 1.0.0, unused permission cleanup, optional Sentry, iOS Plaid
-OAuth, and the prod migrations that go with it.
+OAuth, and the prod migrations that go with it. Phase 17 (iOS: Sign in with Apple, App lock,
+the privacy shield, the App Review demo account) is in this tree and not deployed. Plan and the
+people-only steps: `docs/superpowers/plans/2026-10-10-phase-17-ios.md` and
+`docs/superpowers/plans/2026-10-10-phase-17-ios-handoff.md`. Apple sign-in, the privacy manifest,
+and `expo-apple-authentication` / `expo-local-authentication` / `expo-screen-capture` need a store
+build, not an OTA.
 
 **Coordination.** Pedro (`DahVincis`) and Kelvyn (`Kelvinluciano312`) share this repo. Read `COORDINATION.md` before starting work.
 
@@ -527,12 +532,18 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   `/tusky/plaid-oauth*`). Still outside this repo: register that redirect URI, with no query string,
   on the Sandbox and production Plaid dashboards, and confirm the next EAS iOS build's provisioning
   profile includes Associated Domains. OAuth banks still need a physical device.
-- **`plaid-webhook` is the only public function** (`verify_jwt = false` in `supabase/config.toml`):
-  Plaid calls it, not a user. Its auth is Plaid's ES256 JWT, checked by `verifyPlaidWebhook` in
-  `_shared/webhook.ts` before anything else runs. Never ship another `verify_jwt = false` function
-  without equivalent verification. It replies 200 at once and syncs in `EdgeRuntime.waitUntil`
-  (Plaid abandons a delivery after 10s and retries any non-200 for 24h). The sync itself is
-  `syncItem` in `_shared/sync.ts`, shared with `plaid-sync-transactions`.
+- **Public functions** (`verify_jwt = false` in `supabase/config.toml`) are called by a service, not a
+  user, and each checks its own proof first: `plaid-webhook` (Plaid's ES256 JWT, `verifyPlaidWebhook`),
+  `plan-enforcer` and `notifications-cron` and `send-push` (their secrets), `revenuecat-webhook`
+  (its Authorization value), `tusky-oauth` and `tusky-mcp` and `mcp-finance` (their own tokens), and
+  `apple-notifications` (Apple's signed JWS, `_shared/apple.ts`). Never ship another
+  `verify_jwt = false` function without equivalent verification. `plaid-webhook` replies 200 at once
+  and syncs in `EdgeRuntime.waitUntil` (Plaid abandons a delivery after 10s and retries any non-200
+  for 24h). The sync itself is `syncItem` in `_shared/sync.ts`, shared with `plaid-sync-transactions`.
+  `apple-notifications` answers 401 before anything else when the JWS is not Apple's.
+  `consent-revoked` and `account-delete` end that user's sessions (`user_for_apple_sub`,
+  `end_user_sessions`, service role only). The Apple user id is never logged, and the function does
+  not delete the Tusky account.
 - **Plaid troubleshooting log** (`plaid_events`, server-only). Plaid support asks for a `request_id`,
   Plaid's `item_id` and Link's `link_session_id`, and Free-plan function logs last about a day, so
   they are kept in a table: 90 days (pg_cron `plaid-events-prune`), deleted with the user. Every write
@@ -566,4 +577,17 @@ npx supabase link --project-ref ifibrsgqdibcomzxencf
   unencrypted file. Android's keystore rejects values over ~2 KB, so a value is chunked behind a
   manifest; a missing chunk reads as signed out, and keystore errors never throw. Old AsyncStorage
   sessions migrate on first read. Never pass `storage: AsyncStorage` to `createClient` again.
-  See `docs/ops/security-review-2026-09-27.md`.
+  Since Phase 17 the iOS Keychain item is `WHEN_UNLOCKED_THIS_DEVICE_ONLY` (`lib/supabase.ts`): it
+  does not sync through iCloud and it survives uninstall, so a reinstall can still be signed in and
+  App lock stays on. See `docs/ops/security-review-2026-09-27.md`.
+- **Sign in with Apple** (Phase 17, iOS only; the button renders nothing on Android). Apple gets the
+  SHA-256 hex of a random nonce and Supabase gets the raw nonce. Apple shares the name only on the
+  first authorization. Deleting an Apple account on iOS sends `{ apple: { identity_token, authorization_code } }`
+  to `delete-account`; a password proof cannot revoke Apple's grant. `useAppleCredentialWatch` signs
+  out when iOS reports the credential revoked. Two-step accepts a password session or an Apple oauth
+  session as the first factor (`hasFirstFactor`).
+- **App lock** is opt-in per device (`tusky.appLock` in secure storage, never synced). iOS always
+  blurs the app switcher; Android blanks Recents and blocks screenshots only while the lock is on.
+  Only a return from `background` refetches (Face ID is `inactive` and must not). The review screen
+  sets `gestureEnabled: false` so the deck owns horizontal swipes. The paywall's Close button is
+  iOS-only (`PaywallClose`).

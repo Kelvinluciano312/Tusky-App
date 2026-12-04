@@ -4,6 +4,7 @@ import * as SecureStore from 'expo-secure-store';
 import { AppState, DevSettings } from 'react-native';
 import 'react-native-url-polyfill/auto';
 
+import { createFocusTracker } from '@/lib/app-focus';
 import { type Backend, pickBackend } from '@/lib/environment';
 import { createSecureStorage } from '@/lib/secure-storage';
 
@@ -42,6 +43,10 @@ export const supabaseUrl = target.url;
 /** False until the chosen backend's URL and key are set in apps/mobile/.env */
 export const isSupabaseConfigured = Boolean(target.url && target.key);
 
+if (__DEV__ && !isSupabaseConfigured) {
+  console.warn(`[tusky] Supabase is not configured for the ${backend} backend: set it in apps/mobile/.env and restart Metro.`);
+}
+
 /**
  * Dev builds only: switch backends. Reloads the app so every module, query and
  * session starts over against the other project. Sessions never collide:
@@ -57,8 +62,13 @@ export function switchBackend(next: Backend) {
  * The session lives in the keystore, not in AsyncStorage: it carries a
  * long-lived refresh token, and AsyncStorage is an unencrypted file. Sessions
  * written by older builds are moved across on first read (see secure-storage.ts).
+ * On iOS the Keychain class is "when unlocked, this device only": the session
+ * never leaves the phone in a backup or a restore. Refresh runs only in the
+ * foreground (below), when the phone is unlocked. Android ignores the option.
  */
-const sessionStorage = createSecureStorage(SecureStore, AsyncStorage);
+const sessionStorage = createSecureStorage(SecureStore, AsyncStorage, {
+  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+});
 
 export const supabase = createClient(
   target.url || 'http://localhost:54321',
@@ -73,11 +83,11 @@ export const supabase = createClient(
   },
 );
 
-// Refresh auth tokens only while the app is foregrounded.
+// Refresh auth tokens only while the app is foregrounded. iOS passes through
+// 'inactive' for system overlays without leaving, so only the background stops it.
+const trackFocus = createFocusTracker(AppState.currentState);
 AppState.addEventListener('change', (state) => {
-  if (state === 'active') {
-    supabase.auth.startAutoRefresh();
-  } else {
-    supabase.auth.stopAutoRefresh();
-  }
+  const focused = trackFocus(state);
+  if (focused === true) supabase.auth.startAutoRefresh();
+  else if (focused === false) supabase.auth.stopAutoRefresh();
 });

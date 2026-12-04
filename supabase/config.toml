@@ -410,9 +410,9 @@ deno_version = 2
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
-# Plaid calls this, not a signed-in user, so the gateway must not demand a
-# Supabase JWT. The function authenticates Plaid's own signed JWT instead.
-# Every other function keeps the default (verify_jwt = true).
+# Some functions are called by a service, not a signed-in user, so the gateway
+# must not demand a Supabase JWT. Each one checks its own proof (see the blocks
+# below). Every other function keeps the default (verify_jwt = true).
 [functions.plaid-webhook]
 verify_jwt = false
 
@@ -439,6 +439,11 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.tusky-mcp]
+verify_jwt = false
+
+# Apple calls this; the message is a JWS signed by Apple, verified in the
+# function before anything else runs (_shared/apple.ts).
+[functions.apple-notifications]
 verify_jwt = false
 
 [analytics]
