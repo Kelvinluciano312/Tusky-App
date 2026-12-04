@@ -53,6 +53,19 @@ begin
   if v_herd is null then
     raise exception 'demo-seed: user % does not exist yet; create the account first', v_user;
   end if;
+  -- reviewer@ is the existing production reviewer. appreview is an existing login.
+  -- Neither may receive a demo bank. The App Review account is a new address
+  -- (docs/ops/app-review.md: ios-review@studiosouroboros.com).
+  if exists (
+    select 1 from auth.users
+    where id = v_user
+      and (
+        lower(email) = 'reviewer@studiosouroboros.com'
+        or split_part(lower(email), '@', 1) = 'appreview'
+      )
+  ) then
+    raise exception 'demo-seed: refusing reviewer@studiosouroboros.com and any appreview login';
+  end if;
   if (select count(*) from public.herd_members where herd_id = v_herd) <> 1 then
     raise exception 'demo-seed: the herd has other members; the demo account must be alone';
   end if;
@@ -254,8 +267,8 @@ begin
     raise exception 'demo-seed: user % has no profile', v_user;
   end if;
 
-  -- A long trial, not a comped plan: a store purchase never overwrites a comp row
-  -- (revenuecat.ts), and App Review must be able to buy a plan and see it take effect.
+  -- A long trial, not a comped plan. A live purchase can replace a comp row, and
+  -- App Review must be able to buy a plan and see it take effect.
   -- 90 days outlasts any review; re-seeding renews it. The plan enforcer skips demo banks.
   insert into public.subscriptions (user_id, plan, store, status, expires_at, over_limit_since)
   values (v_user, 'trial', 'trial', 'active', now() + interval '90 days', null)

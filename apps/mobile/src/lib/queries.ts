@@ -1,5 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { IdentityLike } from '@/lib/apple';
 import type { FirstRunState } from '@/lib/first-run';
 import { readFunctionError } from '@/lib/functions';
 import type { MerchantRule, MerchantRules } from '@/lib/merchants';
@@ -1020,6 +1021,22 @@ export function useSetTransactionNotes() {
 export type Profile = { user_id: string; display_name: string; ai_categorize: boolean; two_factor: boolean };
 
 /** The signed-in user's profile (Phase 9a). Created at signup by a trigger, so it always exists. */
+/**
+ * The sign-in methods linked to this account (Phase 17): "email", "apple", or both.
+ * Read from Supabase Auth, so it covers an Apple account that never set a password.
+ */
+export function useIdentities(userId: string | undefined) {
+  return useQuery({
+    queryKey: ['identities', userId],
+    enabled: !!userId,
+    queryFn: async (): Promise<IdentityLike[]> => {
+      const { data, error } = await supabase.auth.getUserIdentities();
+      if (error) throw error;
+      return data.identities.map((i) => ({ provider: i.provider, identity_data: i.identity_data ?? null }));
+    },
+  });
+}
+
 export function useProfile(userId: string | undefined) {
   return useQuery({
     queryKey: ['profile', userId],
@@ -1583,6 +1600,10 @@ export function useSetAccountPrivate() {
  * Delete my account (Phase 14d). The server removes every bank at Plaid first;
  * if one fails, nothing is deleted and trying again finishes the job.
  */
+export type DeleteAccountProof =
+  | { password: string }
+  | { apple: { identity_token: string; authorization_code: string } };
+
 /**
  * Change the password from Settings (issue #98). The server checks the current
  * password, limits wrong guesses, refuses breached passwords, and signs out every
@@ -1606,12 +1627,13 @@ export function useChangePassword() {
 
 export function useDeleteAccount() {
   return useMutation({
-    // The server checks the password before it touches anything (Phase 16d).
-    mutationFn: async (password: string) => {
-      const { error } = await supabase.functions.invoke('delete-account', { body: { password } });
+    // The server checks the proof before it touches anything (Phase 16d): a password, or a fresh Apple sign-in (Phase 17).
+    mutationFn: async (proof: DeleteAccountProof) => {
+      const { error } = await supabase.functions.invoke('delete-account', { body: proof });
       if (!error) return;
       const { message } = await readFunctionError(error);
       if (message === 'wrong_password') throw new Error('That password is not right. Nothing was deleted.');
+      if (message === 'apple_unverified') throw new Error("Apple could not confirm it's you. Nothing was deleted.");
       if (message === 'plaid_failed') {
         throw new Error('A bank could not be disconnected at Plaid, so nothing was deleted. Try again in a few minutes.');
       }

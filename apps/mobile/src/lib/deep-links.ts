@@ -1,8 +1,10 @@
 /**
- * Plaid sends the person back from an OAuth bank through our universal link
- * (https://studiosouroboros.com/tusky/plaid/oauth?oauth_state_id=…). Plaid's SDK
- * resumes Link itself, so the router must not try to open that URL as a screen.
+ * Plaid sends the person back from an OAuth bank through our universal link.
+ * The live redirect is `https://studiosouroboros.com/tusky/plaid-oauth` (see
+ * `linkTokenClientConfig`). An older Phase 17 note used `/tusky/plaid/oauth`.
+ * Both shapes count. The router leaves the live URL unchanged: the Plaid SDK
+ * reads that return itself (`nativeIntentPath`).
  */
 export function isPlaidOAuthReturn(path: string): boolean {
-  return /\/tusky\/plaid\//.test(path);
+  return /\/tusky\/plaid(?:-oauth|\/)/.test(path);
 }

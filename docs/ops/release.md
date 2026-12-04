@@ -76,7 +76,7 @@ The paywall needs, for the production backend:
 - for iOS, the App Store app (`com.ouroborosstudios.tusky`) in the same RevenueCat project, the Paid
   Apps agreement signed, a Sandbox Apple ID for a TestFlight purchase, and the same six packages each
   attached to an App Store subscription (one subscription group, so a person holds one plan at a time).
-  `eas.json` has no iOS submit profile yet (`ascAppId` and `appleTeamId` stay out until they are supplied).
+  `eas.json` `submit.production.ios` has `ascAppId` `6822652920`. `appleTeamId` stays out until Kelvin supplies it.
   Build and upload steps: "iOS builds" below.
 
 ## Building and uploading
@@ -109,8 +109,7 @@ Running the app in the Simulator on a Mac (local `expo run:ios`, no EAS) and its
 - test devices are registered (`npx eas-cli device:create`, then open the link on the iPhone and the iPad);
 - `studiosouroboros.com` serves the universal-link file, or Plaid's OAuth banks cannot return to the app (the
   file and the Plaid redirect URI are in the handoff, M3);
-- `apps/mobile/eas.json` has `submit.production.ios` with `ascAppId` and `appleTeamId`. They are left out of
-  the repo until Kelvin supplies them.
+- `apps/mobile/eas.json` `submit.production.ios.ascAppId` is `6822652920`. Add `appleTeamId` when Kelvin supplies it.
 - once, on a Mac: `cd apps/mobile && npx expo prebuild --platform ios --no-install --clean`, check
   `ios/Tusky/Info.plist`, `Tusky.entitlements` and `PrivacyInfo.xcprivacy` against plan Task 1.4, then delete `ios/`.
   iOS prebuild refuses to run on Windows, so the same check was done there with

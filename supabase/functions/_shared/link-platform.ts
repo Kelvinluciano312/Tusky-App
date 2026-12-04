@@ -1,3 +1,5 @@
+// Phase 17 helper. plaid-create-link-token uses linkTokenClientConfig instead,
+// which always sends the studio redirect on iOS. Do not spread both into one token.
 export const ANDROID_PACKAGE = 'com.ouroborosstudios.tusky';
 
 /**

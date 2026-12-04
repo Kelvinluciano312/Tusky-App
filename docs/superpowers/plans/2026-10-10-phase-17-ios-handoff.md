@@ -317,7 +317,7 @@ npx supabase functions deploy plan-enforcer --use-api --project-ref awiwcgrisyzi
 npx supabase functions deploy revenuecat-webhook --use-api --project-ref awiwcgrisyzimzxgddxu
 ```
 
-Then in the production dashboard: Authentication -> Users -> Add user `appreview@studiosouroboros.com` (Auto Confirm User, a long
+Then in the production dashboard: Authentication -> Users -> Add user `ios-review@studiosouroboros.com` (Auto Confirm User, a long
 random password kept in the team password manager), copy its id, and run the output of
 `node scripts/demo-seed.mjs <user-id> --print` in the SQL editor. Last, sign in once on a production build and walk the checks in
 `docs/ops/app-review.md`. Two-step stays off for this account.
@@ -526,7 +526,7 @@ curl -i -X POST https://awiwcgrisyzimzxgddxu.supabase.co/functions/v1/apple-noti
 - Plaid dashboard, **Production**: add `https://studiosouroboros.com/tusky/plaid/oauth` under Allowed redirect URIs (P7). Big OAuth
   banks still wait on Plaid's production access (`docs/ops/production.md`).
 
-**7. The demo account.** Dashboard -> Authentication -> Users -> Add user `appreview@studiosouroboros.com` (Auto Confirm User, a long
+**7. The demo account.** Dashboard -> Authentication -> Users -> Add user `ios-review@studiosouroboros.com` (Auto Confirm User, a long
 random password kept in the team password manager, two-step off). Copy its user id, then run the printed SQL in the SQL editor:
 
 ```sh

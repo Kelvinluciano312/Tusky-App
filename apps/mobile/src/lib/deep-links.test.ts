@@ -16,6 +16,13 @@ test('the same link arriving as a bare path is recognised', () => {
   assert.equal(isPlaidOAuthReturn('/tusky/plaid/oauth?oauth_state_id=3f6a-91'), true);
 });
 
+test('the live plaid-oauth redirect is recognised too', () => {
+  assert.equal(
+    isPlaidOAuthReturn('https://studiosouroboros.com/tusky/plaid-oauth?oauth_state_id=3f6a-91'),
+    true,
+  );
+});
+
 test('an invite link and an app route are not Plaid returns', () => {
   assert.equal(isPlaidOAuthReturn('tusky:///join/ABCD2345'), false);
   assert.equal(isPlaidOAuthReturn('/transactions'), false);

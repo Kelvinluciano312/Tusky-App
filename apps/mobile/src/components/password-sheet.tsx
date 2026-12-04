@@ -11,6 +11,8 @@ import { PASSWORD_MIN, passwordOk, passwordsMatch } from '@/lib/password';
 type Props = {
   visible: boolean;
   email: string;
+  /** `set` is an Apple-only account's first password: there is no current one to check. */
+  mode?: 'change' | 'set';
   isSaving?: boolean;
   error?: string | null;
   onSave: (current: string, next: string) => void;
@@ -23,7 +25,7 @@ type Props = {
  * breached passwords and signs out every other device; the new one follows the
  * same rules as sign-up.
  */
-export function PasswordSheet({ visible, email, isSaving, error, onSave, onClose }: Props) {
+export function PasswordSheet({ visible, email, mode = 'change', isSaving, error, onSave, onClose }: Props) {
   // Empty on each opening; the screen keys this sheet by visibility.
   const [current, setCurrent] = useState('');
   const [value, setValue] = useState('');
@@ -33,24 +35,32 @@ export function PasswordSheet({ visible, email, isSaving, error, onSave, onClose
     if (!isSaving) onClose();
   };
 
-  const ready = current.length > 0 && passwordOk(value, email) && passwordsMatch(value, confirm) && value !== current;
+  const setting = mode === 'set';
+  const ready =
+    passwordOk(value, email) &&
+    passwordsMatch(value, confirm) &&
+    (setting || (current.length > 0 && value !== current));
 
   return (
     <Sheet visible={visible} onClose={close} style={{ paddingTop: Spacing.lg, paddingHorizontal: Spacing.md }}>
       <SheetScroll contentContainerStyle={{ gap: Spacing.md }}>
-        <AppText variant="title">Change password</AppText>
+        <AppText variant="title">{setting ? 'Set a password' : 'Change password'}</AppText>
         <AppText tone="dim">
-          Enter your current password first. Changing it signs out every other device.
+          {setting
+            ? 'You can then sign in with this password as well as with Apple.'
+            : 'Enter your current password first. Changing it signs out every other device.'}
         </AppText>
-        <TextField
-          label="Current password"
-          value={current}
-          onChangeText={setCurrent}
-          password
-          autoComplete="current-password"
-          placeholder="Your current password"
-          autoFocus
-        />
+        {setting ? null : (
+          <TextField
+            label="Current password"
+            value={current}
+            onChangeText={setCurrent}
+            password
+            autoComplete="current-password"
+            placeholder="Your current password"
+            autoFocus
+          />
+        )}
         <TextField
           label="New password"
           value={value}
@@ -58,6 +68,7 @@ export function PasswordSheet({ visible, email, isSaving, error, onSave, onClose
           password
           autoComplete="new-password"
           placeholder={`At least ${PASSWORD_MIN} characters`}
+          autoFocus={setting}
         />
         <TextField
           label="Confirm new password"
@@ -78,10 +89,17 @@ export function PasswordSheet({ visible, email, isSaving, error, onSave, onClose
             {error}
           </AppText>
         ) : null}
-        <Button title="Change password" loading={isSaving} disabled={!ready} onPress={() => onSave(current, value)} />
-        <AppText variant="caption" tone="dim">
-          Forgot your current password? Sign out, then tap “Forgot password” on the sign-in screen.
-        </AppText>
+        <Button
+          title={setting ? 'Set password' : 'Change password'}
+          loading={isSaving}
+          disabled={!ready}
+          onPress={() => onSave(setting ? '' : current, value)}
+        />
+        {setting ? null : (
+          <AppText variant="caption" tone="dim">
+            Forgot your current password? Sign out, then tap “Forgot password” on the sign-in screen.
+          </AppText>
+        )}
       </SheetScroll>
     </Sheet>
   );

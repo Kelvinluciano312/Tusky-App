@@ -64,8 +64,9 @@ npx supabase functions deploy revenuecat-webhook --use-api --project-ref awiwcgr
 ```
 
 2. Dashboard of `awiwcgrisyzimzxgddxu` -> Authentication -> Users -> **Add user**:
-   - Email `appreview@studiosouroboros.com`, **Auto Confirm User** ticked (the confirmation mail would
-     never reach a reviewer).
+   - Email `ios-review@studiosouroboros.com`, **Auto Confirm User** ticked (the confirmation mail would
+     never reach a reviewer). Do not use `reviewer@studiosouroboros.com` or any `appreview` login:
+     those accounts already exist, and `scripts/demo-seed.mjs` refuses both.
    - A long random password. Keep it in the team password manager. It is never committed, pasted into a
      ticket, or put in this repo.
    - Copy the new user's id.
@@ -105,7 +106,7 @@ npx supabase functions deploy revenuecat-webhook --use-api --project-ref awiwcgr
 ## Review notes (paste into App Store Connect -> App Review Information)
 
 > **Demo account** (a sample account with sample data; no real bank is needed)
-> Email: appreview@studiosouroboros.com
+> Email: ios-review@studiosouroboros.com
 > Password: *(entered in the Password field of Sign-in Information)*
 >
 > Tusky is a personal finance app. It connects to banks through Plaid. Real bank linking needs a real

@@ -38,7 +38,7 @@ npx -y supabase@2.118.0 secrets list --project-ref awiwcgrisyzimzxgddxu
 **Apple and iOS (Phase 17).** Four more secrets, all set with `secrets set --project-ref awiwcgrisyzimzxgddxu`, one command each, never printed or committed:
 - `APPLE_TEAM_ID` and `APPLE_KEY_ID`: the Team ID and the Key ID of the Sign in with Apple key (not secret, but set with the rest).
 - `APPLE_PRIVATE_KEY`: the full contents of that key's `AuthKey_XXXX.p8`. It is shown once by Apple; keep the file in the team password manager and nowhere in the repo. Without these three, `delete-account` still deletes the account but cannot revoke Apple's grant (it logs `apple: not configured`), which Guideline 5.1.1(v) requires, so treat them as required for the iOS launch.
-- `PLAID_IOS_REDIRECT_URI` = `https://studiosouroboros.com/tusky/plaid/oauth`. Without it an iOS link token carries no `redirect_uri`: banks without OAuth still link, OAuth banks (Chase and most large US banks) fail at the bank step. The Plaid dashboard must list the same URI under Allowed redirect URIs.
+- The iOS Plaid redirect is not a secret. `linkTokenClientConfig` (`supabase/functions/_shared/link-token.ts`) always sends `https://studiosouroboros.com/tusky/plaid-oauth` on an iOS link token (and the Android package name otherwise, never both). Register that URI, with no query string, under Allowed redirect URIs on the Sandbox and production Plaid dashboards. An older Phase 17 note used `/tusky/plaid/oauth`; the code and the studio site use `plaid-oauth`.
 
 PowerShell form for the key: `npx supabase secrets set "APPLE_PRIVATE_KEY=$(Get-Content C:\path\to\AuthKey_XXXX.p8 -Raw)" --project-ref awiwcgrisyzimzxgddxu`.
 
