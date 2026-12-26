@@ -32,7 +32,12 @@ and no secret ever does.
 - `EXPO_PUBLIC_PROD_REVENUECAT_IOS_KEY`: RevenueCat's App Store key (`appl_…`). A TestFlight or App Store
   build uses the production backend, so this is the key iOS passes to `Purchases.configure` (`pickRevenueCatKey`
   never uses the Android key on iOS). Without it the iOS paywall says plans are coming soon. Android keeps
-  the Play key above. Dev builds read `EXPO_PUBLIC_REVENUECAT_IOS_KEY` from `.env`.
+  the Play key above. Dev builds read `EXPO_PUBLIC_REVENUECAT_IOS_KEY` from `.env`. It is the public key of
+  RevenueCat's `Tusky (App Store)` app (Apps & providers → that app → Public API key).
+
+`pickRevenueCatKey` checks the prefix: a key in the wrong store's variable (`appl_` for Android, `goog_` for
+iOS), or a `test_` key in a `PROD` variable, is ignored, so that store's paywall says plans are coming soon.
+A store build whose paywall says so has a missing or misplaced key.
 
 ```sh
 cd apps/mobile

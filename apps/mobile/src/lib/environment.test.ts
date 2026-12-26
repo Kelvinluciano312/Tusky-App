@@ -35,3 +35,24 @@ test('the RevenueCat key follows backend and platform, and an empty key means no
   assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'ios', keys }), 'appl_prod');
   assert.equal(pickRevenueCatKey({ backend: 'sandbox', platform: 'web', keys }), '');
 });
+
+test('a key for the other store is refused, so the paywall says plans are coming soon', () => {
+  const swapped = { android: 'appl_dev', ios: 'goog_dev', prodAndroid: 'appl_prod', prodIos: 'goog_prod' };
+  assert.equal(pickRevenueCatKey({ backend: 'sandbox', platform: 'android', keys: swapped }), '');
+  assert.equal(pickRevenueCatKey({ backend: 'sandbox', platform: 'ios', keys: swapped }), '');
+  assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'android', keys: swapped }), '');
+  assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'ios', keys: swapped }), '');
+});
+
+test('the Test Store key works on both platforms in dev, never on the real backend', () => {
+  const keys = { android: 'test_x', ios: 'test_x', prodAndroid: 'test_x', prodIos: 'test_x' };
+  assert.equal(pickRevenueCatKey({ backend: 'sandbox', platform: 'android', keys }), 'test_x');
+  assert.equal(pickRevenueCatKey({ backend: 'sandbox', platform: 'ios', keys }), 'test_x');
+  assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'android', keys }), '');
+  assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'ios', keys }), '');
+});
+
+test('surrounding whitespace from a pasted key is trimmed', () => {
+  const keys = { android: '', ios: '', prodAndroid: '', prodIos: ' appl_prod\n' };
+  assert.equal(pickRevenueCatKey({ backend: 'real', platform: 'ios', keys }), 'appl_prod');
+});
